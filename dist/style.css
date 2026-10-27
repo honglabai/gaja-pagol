@@ -21,3 +21,25 @@ html{background:#e8efdf}body{background:transparent;isolation:isolate}body:befor
 @media(max-width:650px){.course-grid{grid-template-columns:1fr!important}.course-tools .btn{font-size:.9rem}.course-filters label{font-size:.9rem;gap:5px}.course-search{padding:10px}.course-card{padding:12px!important}.course-search input{font-size:1rem}.course-filters select{padding:8px 5px}.page-top .btn{padding:8px;font-size:.85rem}}
 .course-picker-wrap{display:block;position:relative;min-width:0;width:100%;flex:1}.course-picker-wrap input{width:100%;box-sizing:border-box}.course-picker-results{position:absolute;display:block;top:calc(100% + 4px);left:0;right:0;background:#fff;color:#173f31;border:2px solid #2b745b;border-radius:12px;box-shadow:0 8px 24px #173f3129;z-index:80;max-height:min(320px,38dvh);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;text-align:left;line-height:1.4}.course-picker-status{display:block;padding:7px 10px;background:#edf5ef;color:#385b49;font-size:.78rem;font-weight:500}.course-picker-option{display:block;width:100%;min-height:60px;padding:10px 12px;border:0;border-bottom:1px solid #dce7df;border-radius:0;background:#fff;color:#173f31;text-align:left;cursor:pointer;font:inherit;line-height:1.4;white-space:normal}.course-picker-option strong,.course-picker-option small{display:block;overflow-wrap:anywhere}.course-picker-option strong{font-size:1rem}.course-picker-option small{font-size:.8rem;color:#50665a;font-weight:400;margin-top:3px}.course-picker-option:hover,.course-picker-option[aria-selected=true]{background:#e0f0e4;outline:2px solid #28644c;outline-offset:-2px}.searchbox:has(.course-picker-wrap){overflow:visible}.contrast .course-picker-results,.contrast .course-picker-option{background:#fff;color:#000}.contrast .course-picker-option small{color:#222}
 .course-picker-results{touch-action:pan-y}
+/* 사진이 비치는 반투명 표면. 글자 자체의 불투명도는 유지한다. */
+body:not(.contrast):before{background:linear-gradient(#f5f8ef29,#f5f8ef33),url('/assets/background.webp') center 72%/cover no-repeat}
+body:not(.contrast){--muted:#40584a;--line:#8ca58c80}
+body:not(.contrast) :is(.hero,.card,.tip,.quick-card,.stat,.group,.result-banner){background:rgb(255 255 250 / 48%);border-color:rgb(93 127 94 / 32%)}
+body:not(.contrast) .hero{background:rgb(255 255 250 / 38%)}
+body:not(.contrast) :is(header,.bottomnav,footer){background:rgb(255 255 250 / 64%)}
+body:not(.contrast) .bottomnav{backdrop-filter:blur(5px)}
+body:not(.contrast) :is(.btn,.segment,.chip,.hole,.number-grid button,.score-step,.quick-score,input,select,textarea){background:rgb(255 255 250 / 48%);border-color:rgb(91 124 96 / 44%)}
+body:not(.contrast) :is(.btn.soft,.font-arrow,.pill,.quick-icon,.empty-symbol,.calendar-tile,.resume-banner,.notice,.visit-checks,.hole.entered){background:rgb(220 237 215 / 53%)}
+body:not(.contrast) :is(.btn.primary,.segment.selected,.hole.current,.number-grid button.selected,.quick-score.chosen,.score-step.plus,.hole-head){background:rgb(13 79 54 / 88%);border-color:rgb(13 79 54 / 90%);color:#fff}
+body:not(.contrast) :is(.score-player,.easy-score){background:rgb(255 255 250 / 62%)}
+body:not(.contrast) .round-move{background:rgb(250 252 244 / 74%);backdrop-filter:blur(5px)}
+body:not(.contrast) .hero-new{background:rgb(255 255 250 / 62%)}
+body:not(.contrast) .btn.ghost{background:transparent}
+body:not(.contrast) .notice.warn{background:rgb(255 242 210 / 72%);color:#634812}
+body:not(.contrast) .bottomnav a.active{background:rgb(210 233 207 / 65%)}
+body:not(.contrast) .modal{background:rgb(249 251 242 / 92%)}
+body:not(.contrast) .modal-backdrop{background:rgb(19 45 36 / 40%);backdrop-filter:blur(2px)}
+body:not(.contrast) .course-picker-results{background:rgb(252 255 248 / 96%)}
+body:not(.contrast) .course-picker-option{background:transparent}
+body:not(.contrast) .course-picker-option:hover,body:not(.contrast) .course-picker-option[aria-selected=true]{background:rgb(217 239 218 / 88%)}
+body.contrast :is(.card,.tip,.quick-card,.stat,.group,.score-player,.modal,header,.bottomnav,footer){background:#fff}
