@@ -43,3 +43,4 @@ body:not(.contrast) .course-picker-results{background:rgb(252 255 248 / 96%)}
 body:not(.contrast) .course-picker-option{background:transparent}
 body:not(.contrast) .course-picker-option:hover,body:not(.contrast) .course-picker-option[aria-selected=true]{background:rgb(217 239 218 / 88%)}
 body.contrast :is(.card,.tip,.quick-card,.stat,.group,.score-player,.modal,header,.bottomnav,footer){background:#fff}
+.app-invite{display:grid;gap:12px}.app-invite label{font-weight:700}.app-invite input{font-size:16px}.app-invite .row{gap:8px}.app-invite .btn{font-size:17px;min-width:130px}.chrome-open-notice{margin-bottom:14px;border:2px solid #37785b;background:rgb(249 255 245 / 94%)!important}.chrome-open-notice .row{margin:10px 0}.chrome-open-notice .btn{font-size:17px}.chrome-open-notice .tiny{font-size:14px;line-height:1.5}
