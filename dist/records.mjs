@@ -27,3 +27,13 @@ export function commitRecordChange(storage,key,next,locked=false){
  if(!persistStore(storage,key,next,locked))throw Error('저장하지 못했어요. 기존 기록을 유지했어요. 설정에서 백업해 주세요.');
  return next;
 }
+
+export const sortRounds = rounds => [...rounds].sort((a,b) => Date.parse(b.date) - Date.parse(a.date));
+
+export function restoreDeletedRound(data, round, index=0) {
+ if (data.rounds.some(r => r.id === round.id)) throw Error('같은 경기 기록이 있어 되돌릴 수 없어요.');
+ if (data.rounds.length >= 1000) throw Error('경기 저장 한도에 도달했어요. 먼저 백업해 주세요.');
+ const rounds = [...data.rounds];
+ rounds.splice(Math.max(0, Math.min(index, rounds.length)), 0, structuredClone(round));
+ return {...data, rounds};
+}
