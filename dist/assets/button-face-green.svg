@@ -3,10 +3,10 @@
     <linearGradient id="face" x2="0" y2="1" gradientUnits="objectBoundingBox">
       <stop stop-color="#fff" stop-opacity=".14"/>
       <stop offset=".52" stop-color="#fff" stop-opacity=".025"/>
-      <stop offset="1" stop-color="#302048" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#285439" stop-opacity=".09"/>
     </linearGradient>
   </defs>
   <path fill="url(#face)" d="M0 0h144v56H0z"/>
   <path fill="#fff" fill-opacity=".38" d="M0 0h144v1H0z"/>
-  <path fill="#302048" fill-opacity=".08" d="M0 53h144v3H0z"/>
+  <path fill="#285439" fill-opacity=".08" d="M0 53h144v3H0z"/>
 </svg>

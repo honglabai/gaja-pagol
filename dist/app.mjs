@@ -102,7 +102,7 @@ function header() {
  }).join('');
  return `<header>
   <a class="brand" href="#home">
-   <img src="/assets/pagol-title-mobile.webp" srcset="/assets/pagol-title-mobile.webp 640w, /assets/pagol-title.webp 1915w" sizes="(max-width: 740px) 160px, 194px" alt="가자, 파골!" width="194" height="42" fetchpriority="high">
+   <img src="/assets/pagol-title-green-mobile.webp" srcset="/assets/pagol-title-green-mobile.webp 640w, /assets/pagol-title-green.webp 2057w" sizes="(max-width: 740px) 160px, 194px" alt="가자, 파골!" width="194" height="44" fetchpriority="high">
   </a>
   <nav class="topnav" aria-label="주 메뉴">${mainMenu}</nav>
   <div class="header-right">
