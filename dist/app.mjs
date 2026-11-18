@@ -66,7 +66,22 @@ function updateRound(r,context={},after=null){return commitData({...data,rounds:
 function go(path){if(location.hash===`#${path}`)render();else location.hash=path;}
 function nav(){const route=location.hash.slice(1).split('/')[0]||'home';const items=[['home','홈','home'],['start','점수 기록','flag'],['records','내 기록','book'],['courses','구장·예약','pin'],['more','설정','settings']];return {route,items};}
 let chromePromptDismissed=false;
-function appPromotionButton(header=false){const install=promotionAction(standalone(),appInstalled)==='install';return btn(header?icon(install?'home':'share')+`<span>${install?'홈 추가':'알려주기'}</span>`:icon(install?'plus':'share')+(install?' 홈 화면에 추가':' 친구에게 알려주기'),install?'install':'invite-app',header?'header-install':'full soft',`aria-label="${install?'홈 화면에 추가':'친구에게 앱 알려주기'}"`);}
+function utilityIcon(name) {
+ return `<svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/utility-buttons.svg#${name}"></use></svg>`;
+}
+function utilityButton(glyph, lines, action, cls, attributes='') {
+ const label = lines.map(line => `<span>${line}</span>`).join('');
+ return btn(utilityIcon(glyph)+`<span class="utility-copy">${label}</span>`,action,`utility-image ${cls}`,attributes);
+}
+function appPromotionButton(header=false) {
+ const install = promotionAction(standalone(),appInstalled)==='install';
+ const action = install?'install':'invite-app';
+ const label = install?'홈 화면에 추가':'친구에게 앱 알려주기';
+ if (header) {
+  return utilityButton(install?'install':'tell',install?['홈','추가']:['알려','주기'],action,'header-install',`aria-label="${label}"`);
+ }
+ return btn(utilityIcon(install?'install':'tell')+' '+label,action,'full soft',`aria-label="${label}"`);
+}
 function chromeNotice(){return !chromePromptDismissed&&needsChromePrompt(navigator.userAgent,location.search)?`<section id="chrome-open-notice" class="card chrome-open-notice" aria-label="Chrome으로 열기"><b>Chrome에서 가자, 파골! 열기</b><div class="row"><a class="btn primary" href="${esc(chromeLink(navigator.userAgent))}">Chrome으로 열기 ↗</a>${btn('그대로 사용','dismiss-chrome','small ghost')}</div><p class="tiny muted">Chrome이 설치돼 있어야 열 수 있어요. 안 열리면 카카오톡 메뉴의 ‘다른 브라우저로 열기’를 이용하세요.</p></section>`:'';}
 function track(name,kind='app'){try{growthEvent(localStorage,name,kind);}catch{}}
 function inviteApp(){track('share_intent');modal('친구에게 알려주기',`<div class="app-invite"><p>친구도 큰 버튼으로 점수를 편하게 적어요.<br>가입 없이 바로 시작할 수 있어요.</p><label for="app-invite-link">앱 주소</label><input id="app-invite-link" readonly value="${esc(shareLink('app'))}"><div class="row">${btn('링크 복사','copy-app-link','primary grow')}${btn(icon('share')+' 보내기','share-app','grow')}</div><details><summary>옆 사람에게 QR 보여주기</summary><img class="invite-qr" src="/assets/share-qr.png" width="280" height="280" alt="가자 파골 앱 열기 QR"><p class="tiny">가자, 파골! · pagol.zeromorow.chatgpt.site</p></details></div>`);}
@@ -78,7 +93,25 @@ function resultShareOptions(){const r=round();if(!r)return;modal('점수와 링�
 function drawQr(x,left,top,size){x.fillStyle='#fff';x.fillRect(left,top,size,size);const cell=size/qrMatrix.length;x.fillStyle='#173f31';qrMatrix.forEach((row,y)=>row.forEach((v,z)=>{if(v)x.fillRect(left+z*cell,top+y*cell,Math.ceil(cell),Math.ceil(cell));}));}
 async function summaryImage(r){const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');x.fillStyle='#f6f8ef';x.fillRect(0,0,1080,1350);x.fillStyle='#176248';x.fillRect(0,0,1080,205);x.fillStyle='#fff';x.font='bold 60px sans-serif';x.fillText('가자, 파골!  오늘의 기록',55,95,970);x.font='30px sans-serif';x.fillText(r.course,55,160,970);x.fillStyle='#233d33';x.font='30px sans-serif';x.fillText(`${date(r.date)} · ${r.holes}홀 · ${r.names.length}명`,55,275,970);summary(r).forEach((v,i)=>{const y=370+i*150;x.font='bold 40px sans-serif';x.fillText(publicName(v.name,i,shareFullNames&&!!$('#share-full-names')),60,y,550);x.font='bold 58px sans-serif';x.fillText(`${v.total}타`,745,y,270);});x.font='bold 35px sans-serif';x.fillText('다음 경기 점수도 간단하게',55,1000,950);drawQr(x,60,1045,235);x.font='bold 38px sans-serif';x.fillText('가입 없이 바로 기록',330,1110,700);x.font='25px sans-serif';x.fillText('pagol.zeromorow.chatgpt.site',330,1175,700);x.font='26px sans-serif';x.fillText('같은 휴대전화에서는 함께 보낸 링크를 눌러주세요.',55,1310,970);return new Promise(resolve=>c.toBlob(resolve,'image/png'));}
 
-function header(){const {route,items}=nav();return `<header><a class="brand" href="#home"><img src="/icon.svg" alt=""><span>가자, <b>파골!</b></span></a><nav class="topnav" aria-label="주 메뉴">${items.map(([p,t])=>`<a href="#${p}" class="${p===route||p==='start'&&['score','table','result'].includes(route)?'active':''}">${t}</a>`).join('')}</nav><div class="header-right"><span class="quiet tiny">오늘도 즐겁게, 파골!</span>${appPromotionButton(true)}${btn('<span>글씨</span><span>크게</span>','font-cycle','header-font','aria-label="글씨 크기 조절"')}${btn(icon('volume'),'voice-toggle','iconbtn small header-voice',`aria-label="음성 읽기 ${data.settings.voice?'끄기':'켜기'}" aria-pressed="${data.settings.voice}"`)}</div></header>`;}
+function header() {
+ const {route,items}=nav();
+ const voice = data.settings.voice;
+ const mainMenu = items.map(([path,label,glyph])=>{
+  const active = path===route || path==='start' && ['score','table','result'].includes(route);
+  return `<a href="#${path}" class="${active?'active':''}" ${active?'aria-current="page"':''}>${icon(glyph)} ${label}</a>`;
+ }).join('');
+ return `<header>
+  <a class="brand" href="#home">
+   <img src="/assets/pagol-title-mobile.webp" srcset="/assets/pagol-title-mobile.webp 640w, /assets/pagol-title.webp 1915w" sizes="(max-width: 740px) 160px, 194px" alt="가자, 파골!" width="194" height="42" fetchpriority="high">
+  </a>
+  <nav class="topnav" aria-label="주 메뉴">${mainMenu}</nav>
+  <div class="header-right">
+   ${appPromotionButton(true)}
+   ${utilityButton('text-size',['글씨','크게'],'font-cycle','header-font','aria-label="글씨 크기 조절"')}
+   ${utilityButton('voice',['음성','읽기'],'voice-toggle','header-voice',`aria-label="음성 읽기 ${voice?'끄기':'켜기'}" aria-pressed="${voice}"`)}
+  </div>
+ </header>`;
+}
 function bottom(){const {route,items}=nav();return `<nav class="bottomnav" aria-label="하단 메뉴">${items.map(([p,t,i])=>`<a href="#${p}" class="${p===route||p==='start'&&['score','table','result'].includes(route)?'active':''}" ${p===route?'aria-current="page"':''}>${icon(i)}<span>${t}</span></a>`).join('')}</nav>`;}
 
 
@@ -86,7 +119,7 @@ function home(){
  const activeRounds=sortRounds(data.rounds.filter(r=>r.status==='active')),active=activeRounds[0],recent=recordOverview(data.rounds).results.slice(0,2);
  return `<div class="greeting"><h1>오늘도 즐겁게, 파골!</h1><span class="date-chip">${icon('calendar')}${date(new Date(),{month:'long',day:'numeric',weekday:'long'})}</span></div>
  <section class="hero"><div class="hero-copy">${active?`<p class="eyebrow">진행 중인 경기 · 이 기기에 저장됨</p><h2>${esc(active.course)}</h2><p class="resume-context">${active.currentHole+1}번 홀 / ${active.holes}홀 · ${active.names.length}명</p>`:`<p class="eyebrow">가입 없이 바로 기록해요</p><h2>점수는 간단하게,<br>파크골프는 즐겁게.</h2>`}<div class="hero-actions">${link(`${icon('flag')} ${active?'이어서 기록':'점수 기록 시작'} ${icon('arrow')}`,active?`score/${active.id}`:'start','primary')}${active?`<div class="hero-new-row">${activeRounds.length>1?`<a class="other-active" href="#start">다른 경기 ${activeRounds.length-1}개 보기 →</a>`:''}${btn('새로 시작하기','new-round','hero-new small')}</div>`:''}</div></div></section>
- <div class="quick-grid"><a href="#courses" class="quick-card"><span class="quick-icon">${icon('pin')}</span><h3>구장·예약</h3></a><a href="#records" class="quick-card"><span class="quick-icon gold">${icon('book')}</span><h3>내 기록</h3></a><a href="#friends" class="quick-card"><span class="quick-icon">${icon('people')}</span><h3>친구·모임</h3></a></div>
+ <div class="quick-grid"><a href="#courses" class="quick-card"><span class="quick-icon">${icon('pin')}</span><h3>구장·<wbr>예약</h3></a><a href="#records" class="quick-card"><span class="quick-icon gold">${icon('book')}</span><h3>내 기록</h3></a><a href="#friends" class="quick-card"><span class="quick-icon">${icon('people')}</span><h3>친구·<wbr>모임</h3></a></div>
  <section><div class="section-head"><h2>${active?'진행 중인 경기':'최근 경기'}</h2><a href="#records">기록 전체 보기 →</a></div>${active?roundCard(active):recent.length?recent.map(r=>roundCard(r)).join(''):`<div class="card welcome-empty">${icon('flag')}<div><h3>첫 경기를 기록해 보세요</h3><p class="muted">점수 버튼을 누르면 합계는 알아서 계산해요.</p></div></div>`}</section>
  <div class="home-invite">${btn(icon('share')+' 친구에게 알려주기','invite-app','soft full')}</div>
  <div class="footer-note">${icon('shield')}<span>기록은 이 기기에 저장돼요. 설정에서 백업할 수 있어요.</span></div>`;

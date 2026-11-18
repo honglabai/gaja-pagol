@@ -333,3 +333,159 @@ body.contrast :is(.card,.tip,.quick-card,.stat,.group,.score-player,.modal,heade
   .scoring .round-move, .scoring .hole-head { position: static; }
   .scoring main { padding-bottom: calc(var(--nav-height) + 16px); }
 }
+
+/* One vector image face for controls of every size. Labels remain readable text. */
+:root {
+  --button-face-image: url('/assets/button-face.svg');
+  --button-edge: #9b8ba7;
+  --button-fill: #fcf8ff;
+}
+
+body :is(button, .btn, .quick-card, .resume-banner, .bottomnav a, .topnav a, .back, .other-active, summary) {
+  background-image: var(--button-face-image);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-clip: padding-box;
+}
+
+body :is(button, .btn, .back, .other-active, summary) {
+  border-radius: 10px;
+}
+
+body:not(.contrast) :is(button, .btn, .quick-card, .resume-banner, .back, .other-active, summary) {
+  border-color: var(--button-edge);
+}
+
+body:not(.contrast) :is(.btn:not(.primary,.soft,.danger),.segment,.quick-score,.number-grid button,.hole,.favorite,summary,.text-button,.back,.other-active) {
+  background-color: var(--button-fill);
+}
+
+body:not(.contrast) :is(.btn,.segment,.quick-score,.number-grid button,.hole,.favorite,summary,.text-button,.back,.other-active,.topnav a,.bottomnav a) {
+  background-image: var(--button-face-image);
+}
+
+body:not(.contrast) :is(.segment.selected,.hole.current,.quick-score.chosen,.number-grid button.selected,.btn.primary) {
+  background-color: var(--green);
+  color: #fff;
+  border-color: var(--green);
+}
+
+body:not(.contrast) :is(.btn.soft,.hole.entered,.font-arrow,.topnav a.active,.bottomnav a.active) {
+  background-color: #f0e9f5;
+  color: var(--deep);
+}
+
+body:not(.contrast) .hole.current { background-color: var(--green); color: #fff; }
+body:not(.contrast) .btn.danger { background-color: #fff0f1; border-color: #ba767e; color: #8c2538; }
+body:not(.contrast) .btn:disabled { opacity: .58; }
+body .btn:active, body button:active:not(:disabled) { box-shadow: inset 0 2px 4px rgb(33 24 63 / 18%); }
+
+body :is(.secondary-options,.player-extra,.start-options,.app-invite) > summary {
+  padding-inline: 8px;
+  min-height: 48px;
+}
+
+body .quick-card {
+  border-radius: 14px;
+}
+body .quick-card h3 { word-break: keep-all; overflow-wrap: normal; }
+
+body .course-picker-option {
+  border-radius: 0;
+}
+
+body .course-picker-option[aria-selected=true] {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+}
+
+body .topnav a { padding-inline: 8px; }
+body .bottomnav a { border: 1px solid transparent; }
+body .bottomnav a.active { border-color: var(--button-edge); }
+body .back, body .other-active { padding-inline: 7px; }
+
+header .brand {
+  flex: 0 1 194px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+header .brand img {
+  display: block;
+  width: 100%;
+  height: 44px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+header .header-right { flex-shrink: 0; }
+header .header-right > .btn.utility-image {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 52px;
+  min-width: 52px;
+  height: 52px;
+  min-height: 52px;
+  max-height: none;
+  padding: 2px !important;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.02;
+}
+
+header .utility-image svg { width: 20px; height: 20px; stroke-width: 1.95; }
+header .utility-image .utility-copy { display: grid; line-height: 1.06; justify-items: center; }
+header .utility-copy > span { font-size: inherit; margin: 0; }
+header .utility-image[aria-pressed=true] { background-color: #e2d6ed; outline: 2px solid var(--green); outline-offset: -3px; }
+
+@media (max-width: 740px) {
+  header { gap: 5px; padding-inline: 8px; min-height: 64px; }
+  header .brand { flex-basis: 160px; }
+  header .brand img { height: 42px; }
+  header .header-right > .btn.utility-image {
+    width: 48px; min-width: 48px; min-height: 48px; height: 48px;
+    padding-block: 0 !important; gap: 0;
+  }
+  header .utility-image svg { width: 18px; height: 18px; }
+}
+@media (max-width: 365px) {
+  header .header-right { gap: 3px; }
+  header .header-right > .btn.utility-image { width: 46px; min-width: 46px; }
+  header .utility-image svg { width: 18px; height: 18px; }
+}
+@media (forced-colors: active) {
+  body :is(button,.btn,.quick-card,.topnav a,.bottomnav a,summary) { background-image:none; border-color:ButtonText; }
+}
+
+/* Existing filled controls keep their state colors under the shared artwork. */
+body:not(.contrast) :is(.quick-card,.resume-banner,.toggle,.course-picker-option,.course-picker-more) {
+  background-image: var(--button-face-image);
+}
+body .toggle { border-radius: 100px; }
+header .topnav a { border-radius: 10px; white-space: nowrap; }
+header .topnav svg { vertical-align: -.25em; width: 20px; height: 20px; }
+@media (min-width: 741px) and (max-width: 1000px) {
+  header { padding-inline: 12px; gap: 8px; }
+  header .topnav { gap: 6px; }
+  header .topnav a { padding-inline: 5px; }
+  header .topnav svg { display: none; }
+}
+
+body:not(.contrast) :is(button,.btn,.quick-card,.resume-banner,.bottomnav a,.topnav a,.back,.other-active,summary) {
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-clip: padding-box;
+}
+header .topnav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 48px;
+  padding-block: 5px;
+  border: 1px solid transparent;
+}
+body:not(.contrast) header .topnav a.active { border-color: var(--button-edge); }
