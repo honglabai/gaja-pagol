@@ -1,3 +1,4 @@
+import {supportedHoles} from './core.mjs';
 import {summary} from './core.mjs';
 import {persistStore} from './storage.mjs';
 
@@ -7,7 +8,7 @@ export function myResult(round){
 }
 export function recordOverview(rounds){
  const results=rounds.filter(r=>r.status==='done').sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
- const groups=[9,18,36].map(holes=>{
+ const groups=supportedHoles.map(holes=>{
   const scores=results.filter(r=>r.holes===holes).map(r=>myResult(r).total);
   return {holes,count:scores.length,average:scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:null,best:scores.length?Math.min(...scores):null,latest:scores[0]??null};
  });

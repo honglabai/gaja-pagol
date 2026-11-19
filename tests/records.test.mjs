@@ -9,7 +9,7 @@ test('overview separates hole counts, excludes active rounds and sorts actual da
  const out=records.recordOverview([a,c,b,d,active]);
  assert.equal(out.completed,4);assert.equal(out.totalHoles,72);assert.equal(out.totalStrokes,315);
  assert.equal(out.groups[0].holes,9);assert.equal(out.groups[0].count,2);assert.equal(out.groups[0].average,31.5);assert.equal(out.groups[0].best,27);assert.equal(out.groups[0].latest,36);
- assert.equal(out.groups[1].average,72);assert.equal(out.groups[2].best,180);assert.equal(out.results[0].date,'2026-11-01');assert.equal(out.results.at(-1).id,a.id);
+ assert.equal(out.groups[1].average,72);assert.equal(out.groups.find(g=>g.holes===36).best,180);assert.equal(out.results[0].date,'2026-11-01');assert.equal(out.results.at(-1).id,a.id);
 });
 test('empty and active-only records have no invented average or best',()=>{
  for(const rounds of [[],[createRound({names:['나']})]]){

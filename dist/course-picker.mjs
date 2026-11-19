@@ -1,7 +1,8 @@
+import {supportedHoles} from './core.mjs';
 import {findCourses} from './course-utils.mjs';
 
 export const pickerCourses = (courses, query) => findCourses(courses, {query});
-export const recordingHoles = holes => [9,18,36].includes(holes) ? holes : null;
+export const recordingHoles = holes => supportedHoles.includes(holes) ? holes : null;
 
 export function pickerSuggestions(courses, query, {recent=[], favorites=[], limit=8}={}) {
  const term = String(query).trim();

@@ -71,5 +71,5 @@ test('picker preserves addresses for same-name courses and limits expanded sugge
  assert.equal(pickerSuggestions(list,'ㄱㅍ',{limit:16}).items.length,10);
  assert.deepEqual(pickerSuggestions(list,'',{favorites:['course9']}).items,[list[9]]);
  assert.equal(recordingHoles(36),36);
- assert.equal(recordingHoles(27),null);
+ assert.equal(recordingHoles(27),27);
 });
