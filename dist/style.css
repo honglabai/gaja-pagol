@@ -508,3 +508,693 @@ body.contrast .single-pad{background:#fff;color:#091d11}
 .visit-facts div{display:grid;grid-template-columns:minmax(5.5em,auto) 1fr;gap:.6rem;padding:.45rem .5rem;background:#eaf5e6;border-radius:8px;color:#163e2b}
 .visit-facts dt{font-weight:750}
 .visit-facts dd{margin:0;overflow-wrap:anywhere}
+
+/* ============================================================================
+   Minimal-box layout: keep buttons crisp, replace non-button container boxes
+   with clean hairline dividers and purposeful whitespace.
+   ============================================================================ */
+html {
+  background: #f6faf2;
+}
+
+html:has(body.contrast) {
+  background: #fff;
+}
+
+body:not(.contrast) {
+  --bg: #f6faf2;
+  --surface: #fbfff8;
+  --line: #cfe0c9;
+  --line-strong: #9ab592;
+}
+
+body:not(.contrast)::before {
+  background: var(--bg);
+}
+
+/* Header & Footer: edge-aligned bars separated by crisp hairlines, not floating boxes */
+body :is(header, footer) {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body:not(.contrast) header {
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+body.contrast header {
+  background: #fff;
+  border-bottom: 2px solid var(--line);
+}
+
+body:not(.contrast) footer {
+  background: transparent;
+  border-top: 1px solid var(--line);
+}
+
+body.contrast footer {
+  background: #fff;
+  border-top: 1px solid var(--line);
+}
+
+body:not(.contrast) .bottomnav {
+  background: #f6faf2f5;
+  border-top: 1px solid var(--line);
+}
+
+/* Remove box chrome (fill, border, radius, shadow, horizontal padding) from non-button containers */
+body :is(.card, .stat, .group, .score-player, .easy-score, .single-pad, .tip, .result-banner, .welcome-empty, .course-search, .course-card, .round-card, .start-simple, .shared-course),
+body:not(.contrast) :is(.card, .stat, .group, .score-player, .easy-score, .single-pad, .tip, .result-banner, .welcome-empty, .course-search, .course-card, .round-card, .start-simple, .shared-course),
+body.contrast :is(.card, .stat, .group, .score-player, .easy-score, .single-pad, .tip, .result-banner, .welcome-empty, .course-search, .course-card, .round-card, .start-simple, .shared-course) {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Keep interactive buttons unmistakably styled as buttons */
+body:not(.contrast) .quick-card {
+  background-color: var(--button-fill);
+  background-image: var(--button-face-image);
+  border: 1px solid var(--button-edge);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgb(23 67 42 / 6%);
+}
+
+body.contrast .quick-card {
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+}
+
+/* Home: open borderless hero with soft edge blend + bottom hairline divider */
+body .hero,
+body:not(.contrast) .hero,
+body.contrast .hero {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  min-height: 0;
+  padding-bottom: 20px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+body:not(.contrast) .hero {
+  background:
+    linear-gradient(90deg, var(--bg) 42%, #f6faf2ea 58%, #f6faf255 100%),
+    linear-gradient(180deg, #f6faf200 72%, var(--bg) 100%),
+    url('/assets/background.webp') right 62% / 46% auto no-repeat var(--bg);
+}
+
+body.contrast .hero {
+  background: #fff;
+}
+
+body .hero-copy {
+  padding: 6px 0 4px !important;
+}
+
+body .hero .hero-new-row {
+  margin-top: 10px;
+}
+
+/* Section grouping on Home & across pages */
+main > section + section,
+.home-invite {
+  margin-top: 22px;
+}
+
+.quick-grid {
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+.section-head {
+  margin: 0 0 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.welcome-empty {
+  min-height: 0;
+  padding-top: 12px !important;
+  padding-bottom: 18px !important;
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.footer-note {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+/* Round list items (Home, Start active list, Records): line-separated rows */
+.round-card {
+  padding-top: 16px !important;
+  padding-bottom: 18px !important;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.stack > .round-card:first-child {
+  padding-top: 8px !important;
+}
+
+.stack {
+  gap: 14px;
+}
+
+.stack:has(> .round-card) {
+  gap: 0;
+}
+
+.page-top {
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Start form: open canvas with clean field spacing and hairline group dividers */
+.start-simple {
+  padding-top: 4px !important;
+  padding-bottom: 8px !important;
+}
+
+.start-simple .field {
+  margin-bottom: 22px;
+}
+
+.start-simple .field + .field {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.start-simple .start-now {
+  margin-top: 4px;
+  margin-bottom: 18px;
+}
+
+.start-simple .start-options {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.start-simple .start-options-body {
+  padding-top: 18px;
+}
+
+.start-simple .start-options-body .field {
+  padding-top: 0;
+  border-top: 0;
+  margin-bottom: 18px;
+}
+
+.start-simple .start-reassurance {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+/* Score entry screen: clean sticky bar, full-width player rows separated by lines */
+.score-top {
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+@media (min-width: 741px) {
+  .score-top > div:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .score-top .score-header-actions {
+    width: auto;
+    flex: 0 0 auto;
+    min-width: 220px;
+  }
+}
+
+html body .hole-head,
+html body:not(.contrast) .hole-head {
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  border-bottom: 2px solid var(--green) !important;
+  padding: 10px 0 12px !important;
+  top: 0;
+}
+
+html body.contrast .hole-head {
+  background: #fff !important;
+  color: var(--ink) !important;
+  border-bottom: 2px solid var(--green) !important;
+}
+
+body .hole-head h2 {
+  color: var(--green);
+}
+
+body .hole-head p {
+  color: var(--muted);
+  opacity: 1;
+}
+
+body:not(.contrast) .par-select select,
+body.contrast .par-select select {
+  background: var(--surface);
+  color: var(--green);
+  border: 1.5px solid var(--control-line, var(--green));
+  font-weight: 750;
+}
+
+.hole-tools {
+  padding: 10px 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.entry-modes {
+  margin: 12px 0 6px;
+}
+
+.score-player-list {
+  gap: 0;
+}
+
+body .score-player.easy-score,
+body:not(.contrast) .score-player.easy-score,
+body:not(.contrast) .easy-score.has-score,
+body.contrast .score-player.easy-score {
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 16px 0 14px !important;
+}
+
+.score-player-list > .score-player.easy-score:last-child {
+  border-bottom: 0;
+}
+
+body .needs-score,
+body:not(.contrast) .needs-score {
+  border: 0 !important;
+  border-left: 4px solid #b48425 !important;
+  border-bottom: 1px solid var(--line) !important;
+  background: #fff9ea !important;
+  padding-left: 12px !important;
+  padding-right: 8px !important;
+}
+
+body .pending-score,
+body:not(.contrast) .pending-score {
+  border: 0 !important;
+  border-left: 4px solid #926323 !important;
+  border-bottom: 1px solid var(--line) !important;
+  padding-left: 12px !important;
+}
+
+.single-pad {
+  padding-top: 8px !important;
+  padding-bottom: 10px !important;
+}
+
+.single-pad .pad-caption {
+  margin: 14px 0 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.single-pad .pad-more {
+  margin-top: 12px;
+}
+
+.score-sidebar {
+  border-left: 1px solid var(--line);
+  padding-left: 24px;
+}
+
+.score-sidebar > .card {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* Full score table: clean borderless container, horizontal row lines */
+.table-scroll {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+
+table th,
+table td {
+  border-right: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+body:not(.contrast) table th,
+html body:not(.contrast) table th {
+  background: transparent !important;
+  color: var(--muted);
+  border-bottom: 1.5px solid var(--line-strong);
+}
+
+body:not(.contrast) table .total-row,
+html body:not(.contrast) table .total-row {
+  background: transparent !important;
+  border-top: 2px solid var(--green);
+}
+
+/* Result screen: editorial header + line-divided columns */
+html body:not(.contrast) .result-banner,
+.result-banner {
+  background: transparent !important;
+  color: var(--ink);
+  padding: 12px 0 22px !important;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.result-banner + .two-col > .stack {
+  border-left: 1px solid var(--line);
+  padding-left: 24px;
+}
+
+/* Records screen: hairline-separated stat strip, open search, lined round list */
+.stat-grid.record-totals {
+  gap: 0;
+  margin: 0 0 12px;
+  padding: 4px 0 14px;
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.stat-grid.record-totals .stat {
+  padding: 4px 12px !important;
+  border-right: 1px solid var(--line);
+}
+
+.stat-grid.record-totals .stat:first-child {
+  padding-left: 0 !important;
+}
+
+.stat-grid.record-totals .stat:last-child {
+  border-right: 0;
+  padding-right: 0 !important;
+}
+
+.records-overview {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.records-search {
+  margin: 16px 0 8px;
+}
+
+.records-detail {
+  margin-top: 20px;
+  padding-top: 18px !important;
+  border-top: 1px solid var(--line);
+}
+
+.records-summary-table {
+  margin-top: 12px;
+}
+
+/* Courses screen: open filter bar + hairline-separated course grid */
+.course-search {
+  padding: 0 0 16px !important;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.course-grid {
+  column-gap: 32px;
+  row-gap: 0;
+}
+
+.course-card {
+  padding-top: 18px !important;
+  padding-bottom: 20px !important;
+  border-bottom: 1px solid var(--line);
+}
+
+.course-card .course-address {
+  margin-bottom: 14px;
+}
+
+.directory-note {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+/* Course detail modal: line-separated facts and clear section divisions */
+.visit-facts {
+  gap: 0;
+  margin: 0 0 8px;
+  border-top: 1px solid var(--line);
+}
+
+.visit-facts div {
+  background: transparent;
+  border-radius: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.visit-facts dt {
+  color: var(--muted);
+}
+
+.course-detail h3 {
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+/* Friends, Meetings, Settings & Guide: line-separated groups without boxes */
+.settings-layout {
+  gap: 32px;
+}
+
+.settings-layout > .stack {
+  border-left: 1px solid var(--line);
+  padding-left: 28px;
+  gap: 0;
+}
+
+.settings-layout > .stack > .card {
+  padding-top: 0 !important;
+  padding-bottom: 22px !important;
+}
+
+.settings-layout > .stack > .card + .card {
+  padding-top: 22px !important;
+  border-top: 1px solid var(--line);
+}
+
+.settings-layout > .card > h2,
+.settings-layout > .stack > .card > h2 {
+  margin-bottom: 6px;
+}
+
+/* Friends & Guide two-col separation */
+.two-col > aside {
+  border-left: 1px solid var(--line);
+  padding-left: 24px;
+}
+
+.two-col > div > article.card {
+  padding: 16px 0 18px !important;
+  margin-bottom: 0 !important;
+  border-bottom: 1px solid var(--line);
+}
+
+.calendar-tile {
+  background: transparent !important;
+  border: 0;
+  border-right: 2px solid var(--green);
+  border-radius: 0;
+  padding: 4px 12px 4px 0;
+  height: auto;
+  text-align: left;
+}
+
+.schedule {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+}
+
+/* Callouts & Notices: clean accent-line markers instead of heavy boxes */
+body .tip,
+html body:not(.contrast) .tip {
+  background: transparent !important;
+  color: var(--ink);
+  min-height: 0;
+  border-left: 3px solid var(--green);
+  padding: 2px 0 2px 14px !important;
+}
+
+body .notice,
+html body:not(.contrast) .notice {
+  background: transparent !important;
+  color: var(--muted);
+  border: 0;
+  border-left: 3px solid var(--line-strong);
+  border-radius: 0;
+  padding: 4px 0 4px 14px;
+}
+
+body .notice.warn,
+html body:not(.contrast) .notice.warn {
+  background: #fff8e8 !important;
+  color: #6b4614;
+  border: 0;
+  border-left: 4px solid #b88224;
+  border-radius: 0;
+  padding: 12px 14px;
+}
+
+body .chrome-open-notice,
+body:not(.contrast) .chrome-open-notice {
+  background: #eff7ea !important;
+  border: 0;
+  border-left: 4px solid var(--green);
+  border-radius: 0;
+  padding: 12px 14px !important;
+}
+
+/* Metadata pills & inline helpers: subtle, non-button visual weight */
+.pill {
+  padding: 3px 9px;
+}
+
+.share-preview,
+html body:not(.contrast) .share-preview {
+  background: transparent !important;
+  border-left: 3px solid var(--line-strong);
+  border-radius: 0;
+  padding: 6px 0 6px 14px;
+  color: var(--ink);
+}
+
+.owner-check,
+html body:not(.contrast) .owner-check {
+  background: transparent !important;
+  border-left: 3px solid var(--green);
+  border-radius: 0;
+  padding: 4px 0 4px 10px;
+}
+
+.groups {
+  gap: 0 24px;
+}
+
+.group {
+  padding: 12px 0 !important;
+  border-bottom: 1px solid var(--line);
+}
+
+.empty {
+  padding: 22px 0 !important;
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.empty:last-child {
+  border-bottom: 0;
+}
+
+/* Guide 3-step cards */
+.quick-grid > .card {
+  padding-top: 14px !important;
+  padding-bottom: 14px !important;
+  border-top: 2px solid var(--green);
+}
+
+/* Modal remains a clean surface over backdrop, with line-separated header */
+.modal {
+  padding: 24px 22px 28px;
+}
+
+.modal .modal-top {
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Responsive adjustments for mobile & tablet */
+@media (max-width: 740px) {
+  main {
+    padding: 14px 16px 96px;
+  }
+
+  body:not(.contrast) .hero {
+    background:
+      linear-gradient(90deg, var(--bg) 40%, #f6faf2ee 60%, #f6faf266 100%),
+      linear-gradient(180deg, #f6faf200 72%, var(--bg) 100%),
+      url('/assets/background.webp') right 62% / 52% auto no-repeat var(--bg);
+    padding-bottom: 16px;
+    margin-bottom: 14px;
+  }
+
+  .quick-grid {
+    margin-bottom: 20px;
+  }
+
+  .score-sidebar,
+  .result-banner + .two-col > .stack,
+  .settings-layout > .stack,
+  .two-col > aside {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    margin-top: 12px;
+  }
+
+  .settings-layout {
+    gap: 0;
+  }
+
+  .settings-layout > .card {
+    padding-bottom: 12px !important;
+  }
+
+  .stat-grid.record-totals .stat {
+    padding: 2px 8px !important;
+  }
+
+  .scoring .round-move {
+    background: #f6faf2f7;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .modal {
+    padding: 20px 18px 28px;
+  }
+}
+
+@media (max-width: 370px) {
+  main {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .scoring .round-move {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
