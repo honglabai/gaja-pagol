@@ -1,4 +1,4 @@
-export const APP_URL='https://pagol.zeromorow.chatgpt.site/';
+export const APP_URL='https://gaja-pagol.vercel.app/';
 export const APP_SHARE_URL=APP_URL+'?open=chrome';
 export const promotionAction=(standalone,installed)=>standalone||installed?'invite-app':'install';
 export function chromeLink(userAgent=''){
