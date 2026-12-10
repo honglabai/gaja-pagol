@@ -1904,5 +1904,198 @@ html body.scoring .hole-head {
   }
 }
 
+/* ============================================================================
+   Android / high-font-scale overflow & alignment fixes
+   Prevent text from spilling outside header buttons, bottom nav, or quick cards
+   ============================================================================ */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Never let text-bearing buttons clip or overflow under large fonts */
+html body :is(.btn, button, .quick-card, .segment, .quick-score, .pick-scorer, summary) {
+  height: auto;
+  max-width: 100%;
+  text-align: center;
+  word-break: keep-all;
+}
+
+/* Header utility buttons: flexible sizing, crisp compact typography, centered */
+html body header .header-inner {
+  min-height: 60px;
+  padding-block: 6px;
+}
+
+html body header .header-right {
+  display: flex;
+  align-items: stretch;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+html body header .header-right > .btn.utility-image {
+  width: auto !important;
+  min-width: 48px !important;
+  height: auto !important;
+  min-height: 46px !important;
+  max-height: none !important;
+  padding: 5px 6px !important;
+  gap: 2px !important;
+  font-size: 11px !important;
+  font-weight: 700;
+  line-height: 1.12 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+html body header .header-right > .btn.utility-image svg {
+  width: 16px !important;
+  height: 16px !important;
+  flex-shrink: 0;
+}
+
+html body header .header-right > .btn.utility-image .utility-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.12;
+  gap: 0;
+}
+
+html body header .header-right > .btn.utility-image .utility-copy > span {
+  display: block;
+  font-size: 11px !important;
+  line-height: 1.12 !important;
+  margin: 0 !important;
+  white-space: nowrap;
+}
+
+/* Home 3 shortcut cards: uniform single-line centered alignment */
+html body .quick-grid {
+  align-items: stretch;
+}
+
+html body .quick-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 84px;
+  padding: 10px 4px;
+  gap: 6px;
+  overflow: hidden;
+}
+
+html body .quick-card .quick-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+html body .quick-card h3 {
+  font-size: clamp(13.5px, 3.8vw, 17px) !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+  word-break: keep-all;
+  text-align: center;
+  max-width: 100%;
+}
+
+@media (min-width: 741px) {
+  html body .quick-card {
+    flex-direction: row;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+
+  html body .quick-card h3 {
+    font-size: calc(19px * min(var(--font-scale), 1.15)) !important;
+  }
+}
+
+/* Bottom navigation bar: equal 5 columns, flexible height, single-line aligned labels */
+@media (max-width: 740px) {
+  html body header .brand {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 175px;
+  }
+
+  html body header .brand img {
+    width: auto;
+    max-width: 100%;
+    height: 36px;
+  }
+
+  html body .bottomnav {
+    height: auto !important;
+    min-height: calc(62px + env(safe-area-inset-bottom));
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom)) !important;
+    gap: 2px !important;
+    align-items: stretch;
+    justify-content: space-between;
+  }
+
+  html body .bottomnav a {
+    flex: 1 1 0;
+    min-width: 0 !important;
+    width: auto;
+    height: auto;
+    padding: 6px 2px !important;
+    gap: 3px !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  html body .bottomnav a svg {
+    width: 21px !important;
+    height: 21px !important;
+    flex-shrink: 0;
+  }
+
+  html body .bottomnav a span {
+    display: block;
+    font-size: 11.5px !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.45px;
+    white-space: nowrap;
+    word-break: keep-all;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 365px) {
+  html body header .header-right {
+    gap: 3px;
+  }
+
+  html body header .header-right > .btn.utility-image {
+    min-width: 44px !important;
+    padding: 4px 4px !important;
+  }
+
+  html body header .header-right > .btn.utility-image .utility-copy > span {
+    font-size: 10.5px !important;
+  }
+
+  html body .bottomnav a span {
+    font-size: 10.5px !important;
+  }
+}
+
+
 
 
