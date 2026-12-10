@@ -1744,4 +1744,165 @@ html body.contrast .toggle:after {
   border-radius: 6px;
 }
 
+/* ============================================================================
+   Fixed persistent top header & bottom bar: only center <main> changes/scrolls
+   ============================================================================ */
+:root {
+  --header-height: 68px;
+  --footer-height: 44px;
+  scroll-padding-top: calc(var(--header-height, 68px) + 12px);
+}
+
+html body header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 45;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: env(safe-area-inset-top) 24px 0;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+html body:not(.contrast) header {
+  background: #f6faf2f2;
+  border-bottom: 1px solid var(--line);
+}
+
+html body.contrast header {
+  background: #fff;
+  border-bottom: 2px solid var(--line);
+}
+
+header .header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: 1240px;
+  min-height: 66px;
+  margin: 0 auto;
+}
+
+html body footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 10px 24px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+html body:not(.contrast) footer {
+  background: #f6faf2f2;
+  border-top: 1px solid var(--line);
+}
+
+html body.contrast footer {
+  background: #fff;
+  border-top: 1px solid var(--line);
+}
+
+footer .footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+html body main {
+  padding-top: calc(var(--header-height, 68px) + 18px);
+  padding-bottom: calc(var(--footer-height, 44px) + 28px);
+}
+
+html body.scoring .hole-head {
+  top: var(--header-height, 68px);
+  z-index: 20;
+  margin-inline: -4px;
+  padding-inline: 4px !important;
+}
+
+#toast {
+  bottom: calc(var(--footer-height, 44px) + 14px);
+}
+
+@media (min-width: 741px) and (max-width: 1000px) {
+  html body header {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  header .header-inner {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 740px) {
+  html body header {
+    padding: env(safe-area-inset-top) 10px 0;
+  }
+
+  header .header-inner {
+    min-height: 60px;
+    gap: 5px;
+  }
+
+  html body footer {
+    display: none;
+  }
+
+  html body main {
+    padding-top: calc(var(--header-height, 60px) + 12px);
+    padding-bottom: calc(var(--nav-height, 70px) + 24px);
+  }
+
+  html body.scoring main {
+    padding-bottom: calc(var(--nav-height, 70px) + var(--move-height, 120px) + 20px);
+  }
+
+  #toast {
+    bottom: calc(var(--nav-height, 70px) + 14px);
+  }
+
+  body.scoring #toast {
+    bottom: calc(var(--nav-height, 70px) + var(--move-height, 120px) + 12px);
+  }
+}
+
+@media (max-width: 365px) {
+  html body header {
+    padding: env(safe-area-inset-top) 8px 0;
+  }
+}
+
+@media (max-height: 520px) and (max-width: 900px) {
+  html body.scoring .hole-head {
+    position: static;
+  }
+}
+
+@media print {
+  html body main {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+}
+
+
 

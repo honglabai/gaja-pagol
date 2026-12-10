@@ -126,9 +126,9 @@ function header() {
  const voice = data.settings.voice;
  const mainMenu = items.map(([path,label,glyph])=>{
   const active = path===route || path==='start' && ['score','table','result'].includes(route);
-  return `<a href="#${path}" class="${active?'active':''}" ${active?'aria-current="page"':''}>${icon(glyph)} ${label}</a>`;
+  return `<a href="#${path}" data-route="${path}" class="${active?'active':''}" ${active?'aria-current="page"':''}>${icon(glyph)} ${label}</a>`;
  }).join('');
- return `<header>
+ return `<header><div class="header-inner">
   <a class="brand" href="#home">
    <img src="/assets/pagol-title-green-mobile.webp" srcset="/assets/pagol-title-green-mobile.webp 640w, /assets/pagol-title-green.webp 2057w" sizes="(max-width: 740px) 160px, 194px" alt="가자, 파골!" width="194" height="44" fetchpriority="high">
   </a>
@@ -138,9 +138,9 @@ function header() {
    ${utilityButton('text-size',['글씨','크게'],'font-cycle','header-font','aria-label="글씨 크기 조절"')}
    ${utilityButton('voice',['음성','읽기'],'voice-toggle','header-voice',`aria-label="음성 읽기 ${voice?'끄기':'켜기'}" aria-pressed="${voice}"`)}
   </div>
- </header>`;
+ </div></header>`;
 }
-function bottom(){const {route,items}=nav();return `<nav class="bottomnav" aria-label="하단 메뉴">${items.map(([p,t,i])=>`<a href="#${p}" class="${p===route||p==='start'&&['score','table','result'].includes(route)?'active':''}" ${p===route?'aria-current="page"':''}>${icon(i)}<span>${t}</span></a>`).join('')}</nav>`;}
+function bottom(){const {route,items}=nav();return `<nav class="bottomnav" aria-label="하단 메뉴">${items.map(([p,t,i])=>`<a href="#${p}" data-route="${p}" class="${p===route||p==='start'&&['score','table','result'].includes(route)?'active':''}" ${p===route?'aria-current="page"':''}>${icon(i)}<span>${t}</span></a>`).join('')}</nav>`;}
 
 
 function home(){
@@ -243,17 +243,53 @@ function findFocus(d){
  const list=d.action?document.querySelectorAll('[data-action]'):d.href?document.querySelectorAll('a[href]'):d.name?document.querySelectorAll('input,select,textarea'):[];
  return [...list].find(el=>d.action?Object.entries(d.dataset).every(([k,v])=>el.dataset[k]===v):d.href?el.getAttribute('href')===d.href:el.name===d.name)||null;
 }
+function ensureShell(){
+ if($('#app > header')&&$('#main')&&$('#app > footer')&&$('#app > .bottomnav'))return;
+ $('#app').innerHTML=header()+`<main id="main" tabindex="-1"></main><footer><div class="footer-inner"><span>가자, 파골! · 함께 걷는 즐거움</span><span>가입 없이 · 내 기기에 기록</span></div></footer>`+bottom();
+}
+function syncChrome(route){
+ const isScoreFlow=['score','table','result'].includes(route);
+ document.querySelectorAll('#app > header .topnav a[data-route], #app > .bottomnav a[data-route]').forEach(a=>{
+  const path=a.dataset.route,active=path===route||(path==='start'&&isScoreFlow);
+  a.classList.toggle('active',active);
+  if(path===route||(a.closest('.topnav')&&active))a.setAttribute('aria-current','page');
+  else a.removeAttribute('aria-current');
+ });
+ const voiceBtn=$('#app > header .header-voice');
+ if(voiceBtn){
+  const voice=!!data.settings.voice;
+  voiceBtn.setAttribute('aria-pressed',String(voice));
+  voiceBtn.setAttribute('aria-label',`음성 읽기 ${voice?'끄기':'켜기'}`);
+ }
+ const promoBtn=$('#app > header .header-install');
+ const desiredAction=promotionAction(standalone(),appInstalled);
+ if(promoBtn&&promoBtn.dataset.action!==desiredAction){
+  promoBtn.outerHTML=appPromotionButton(true);
+ }
+}
 function observeLayout(){
  layoutObserver?.disconnect();
- const measure=()=>{document.documentElement.style.setProperty('--nav-height',($('#app .bottomnav')?.offsetHeight||0)+'px');document.documentElement.style.setProperty('--move-height',($('.round-move')?.offsetHeight||0)+'px');};
- measure();if('ResizeObserver'in window){layoutObserver=new ResizeObserver(measure);for(const el of document.querySelectorAll('.bottomnav,.round-move'))layoutObserver.observe(el);}
+ const measure=()=>{
+  const headerH=$('#app > header')?.offsetHeight||0;
+  const navH=$('#app > .bottomnav')?.offsetHeight||0;
+  const footerH=$('#app > footer')?.offsetHeight||0;
+  const moveH=$('.round-move')?.offsetHeight||0;
+  document.documentElement.style.setProperty('--header-height',headerH+'px');
+  document.documentElement.style.setProperty('--nav-height',navH+'px');
+  document.documentElement.style.setProperty('--footer-height',footerH+'px');
+  document.documentElement.style.setProperty('--move-height',moveH+'px');
+ };
+ measure();if('ResizeObserver'in window){layoutObserver=new ResizeObserver(measure);for(const el of document.querySelectorAll('#app > header,#app > footer,.bottomnav,.round-move'))layoutObserver.observe(el);}
 }
 function render(){
- const target=location.hash||'#home',changed=target!==renderedHash,focus=$('#app')?.contains(document.activeElement)?describeFocus(document.activeElement):null,y=window.scrollY;
+ const target=location.hash||'#home',changed=target!==renderedHash,focus=$('#main')?.contains(document.activeElement)?describeFocus(document.activeElement):null,y=window.scrollY;
  const openedStartOptions=!changed&&$('.start-options')?.open;
  const route=nav().route,pages={home,start,score,table,result,records,courses:coursePage,course:sharedCoursePage,friends,more,guide};
  document.documentElement.style.setProperty('--font-scale',data.settings.font);document.body.classList.toggle('contrast',data.settings.contrast);document.body.classList.toggle('scoring',route==='score');
- $('#app').innerHTML=header()+`<main id="main" tabindex="-1">${chromeNotice()}${storageNotice()}${deletedNotice()}${(pages[route]||home)()}</main><footer><span>가자, 파골! · 함께 걷는 즐거움</span><span>가입 없이 · 내 기기에 기록</span></footer>`+bottom();
+ if(changed)coursePicker?.close();
+ ensureShell();
+ syncChrome(route);
+ $('#main').innerHTML=`${chromeNotice()}${storageNotice()}${deletedNotice()}${(pages[route]||home)()}`;
  if(openedStartOptions&&$('.start-options'))$('.start-options').open=true;
  renderedHash=target;const title=$('#main h1');if(title)title.tabIndex=-1;
  if(changed&&!$('.modal')){(title||$('#main'))?.focus({preventScroll:true});window.scrollTo({top:routeScroll.get(target)||0,behavior:'instant'});}
