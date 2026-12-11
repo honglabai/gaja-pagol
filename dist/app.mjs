@@ -267,9 +267,25 @@ function syncChrome(route){
   promoBtn.outerHTML=appPromotionButton(true);
  }
 }
+function fitButtonLabels(){
+ const targets=document.querySelectorAll('header .utility-copy > span, .bottomnav a span, .quick-card h3, .segment, .quick-score, .course-tools .btn, .course-card-actions .btn, .backup-row .btn, .round-actions .btn, .round-move .score-actions .btn, .app-invite .btn');
+ for(const el of targets){
+  el.style.removeProperty('font-size');
+  if(!el.clientWidth)continue;
+  let fs=parseFloat(getComputedStyle(el).fontSize);
+  const minFs=el.closest('header,.bottomnav')?8.5:11;
+  let tries=0;
+  while((el.scrollWidth>el.clientWidth+1)&&fs>minFs&&tries<8){
+   fs=Math.max(minFs,fs-1);
+   el.style.setProperty('font-size',fs+'px','important');
+   tries++;
+  }
+ }
+}
 function observeLayout(){
  layoutObserver?.disconnect();
  const measure=()=>{
+  fitButtonLabels();
   const headerH=$('#app > header')?.offsetHeight||0;
   const navH=$('#app > .bottomnav')?.offsetHeight||0;
   const footerH=$('#app > footer')?.offsetHeight||0;
@@ -279,7 +295,8 @@ function observeLayout(){
   document.documentElement.style.setProperty('--footer-height',footerH+'px');
   document.documentElement.style.setProperty('--move-height',moveH+'px');
  };
- measure();if('ResizeObserver'in window){layoutObserver=new ResizeObserver(measure);for(const el of document.querySelectorAll('#app > header,#app > footer,.bottomnav,.round-move'))layoutObserver.observe(el);}
+ measure();requestAnimationFrame(measure);
+ if('ResizeObserver'in window){layoutObserver=new ResizeObserver(measure);for(const el of document.querySelectorAll('#app > header,#app > footer,.bottomnav,.round-move'))layoutObserver.observe(el);}
 }
 function render(){
  const target=location.hash||'#home',changed=target!==renderedHash,focus=$('#main')?.contains(document.activeElement)?describeFocus(document.activeElement):null,y=window.scrollY;
@@ -303,7 +320,7 @@ function modal(title,body){
  coursePicker?.close();$('#app').inert=true;
  $('#modal-root').innerHTML=`<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-top"><h2 id="modal-title">${title}</h2>${btn(icon('close'),'close','iconbtn','aria-label="닫기"')}</div>${body}</section></div>`;
  document.body.style.overflow='hidden';document.body.classList.add('modal-open');
- requestAnimationFrame(()=>{const restored=inside?.id?document.getElementById(inside.id):null;(restored||$('.modal button,.modal input,.modal select'))?.focus({preventScroll:true});});
+ requestAnimationFrame(()=>{fitButtonLabels();const restored=inside?.id?document.getElementById(inside.id):null;(restored||$('.modal button,.modal input,.modal select'))?.focus({preventScroll:true});});
 }
 function closeModal(){
  if(!$('.modal'))return;
@@ -479,6 +496,8 @@ document.addEventListener('keydown',e=>{
  }
 });
 window.addEventListener('scroll',()=>routeScroll.set(renderedHash,window.scrollY),{passive:true});
+window.addEventListener('resize',()=>requestAnimationFrame(fitButtonLabels),{passive:true});
+document.fonts?.ready?.then(()=>requestAnimationFrame(fitButtonLabels));
 window.addEventListener('beforeunload',e=>{if(writing||dataSession.pending){e.preventDefault();e.returnValue='';}});
 window.addEventListener('hashchange',()=>{if(!writing)dataSession.refresh();syncSession();if(location.hash!=='#start')freshStart=false;closeModal();render();});window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;});window.addEventListener('appinstalled',markInstalled);window.matchMedia('(display-mode: standalone)').addEventListener?.('change',e=>{if(e.matches)markInstalled();});window.addEventListener('offline',()=>toast(storageError?'오프라인이에요. 미저장 입력을 먼저 확인해 주세요.':'오프라인이에요. 준비된 이 기기에서는 점수를 기록할 수 있어요.'));window.addEventListener('online',()=>toast('인터넷이 다시 연결됐어요.'));if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});render();
 

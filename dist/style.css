@@ -2096,6 +2096,278 @@ html body .quick-card h3 {
   }
 }
 
+/* ============================================================================
+   Universal zero-overflow button & grid containment across all devices & fonts
+   ============================================================================ */
+html, body, #app, main {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Prevent CSS Grid track blowout (1fr -> minmax(0, 1fr)) on every layout & modal */
+.two-col,
+.quick-grid,
+.stack,
+.app-invite,
+.course-grid,
+.course-filters,
+.course-card-actions,
+.round-actions,
+.backup-row,
+.settings-layout,
+.stat-grid,
+.groups,
+.hole-picker,
+.number-grid,
+.score-layout,
+.player-picks,
+.quick-scores,
+.course-detail {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.two-col > *,
+.quick-grid > *,
+.stack > *,
+.app-invite > *,
+.course-grid > *,
+.course-filters > *,
+.course-card-actions > *,
+.round-actions > *,
+.backup-row > *,
+.settings-layout > *,
+.stat-grid > *,
+.groups > *,
+.hole-picker > *,
+.number-grid > *,
+.score-layout > *,
+.player-picks > *,
+.quick-scores > *,
+.course-detail > *,
+.modal > *,
+.row > *,
+.segmented > *,
+.section-head > *,
+.page-top > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.app-invite {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.quick-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stat-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.course-filters,
+.course-card-actions,
+.round-actions,
+.backup-row,
+.player-picks,
+.groups {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.round-actions.single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.section-head {
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.hole-head {
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.hole-head > div {
+  min-width: 0;
+}
+
+.par-select {
+  flex-shrink: 0;
+}
+
+.par-select label {
+  white-space: nowrap;
+}
+
+/* Universal containment for ALL buttons: text never spills outside button box */
+html body :is(button, .btn, .quick-card, .segment, .quick-score, .hole, .number-grid button, .pick-scorer, .bottomnav a, .topnav a, .back, .other-active, .text-button, summary, .favorite, .chip) {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  height: auto !important;
+  overflow: hidden;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-align: center;
+  line-height: 1.24;
+}
+
+/* Re-affirm square icon-only and toggle controls */
+html body .btn.iconbtn {
+  width: 42px;
+  min-width: 42px;
+  min-height: 42px;
+  flex-shrink: 0;
+}
+
+html body .font-arrow {
+  width: 42px;
+  min-width: 42px;
+  min-height: 42px;
+  flex-shrink: 0;
+}
+
+html body .toggle {
+  width: 56px;
+  min-width: 56px;
+  height: 32px !important;
+  min-height: 32px;
+  flex-shrink: 0;
+}
+
+/* Remove mobile min-width / nowrap overflow traps */
+html body .hero .btn.primary {
+  min-width: 0;
+  width: auto;
+  max-width: 100%;
+}
+
+html body .app-invite .btn {
+  min-width: 0;
+  flex: 1 1 110px;
+}
+
+html body .course-tools .btn,
+html body .detail-map-links .btn,
+html body .segment,
+html body .round-move .score-actions .btn,
+html body .round-move .score-actions .btn:first-child {
+  white-space: normal;
+  min-width: 0;
+}
+
+html body .round-move .score-actions {
+  flex-wrap: wrap;
+}
+
+html body .round-move .score-actions .primary {
+  min-width: 0;
+  flex: 1 1 140px;
+}
+
+html body .round-move .score-actions > .btn:first-child {
+  flex: 0 1 auto;
+}
+
+/* Container-aware font sizing for dense multi-column buttons */
+html body .quick-card {
+  container-type: inline-size;
+  padding: 10px 4px;
+}
+
+html body .quick-card h3 {
+  font-size: clamp(11px, 14cqi, 17px) !important;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-height: 1.2 !important;
+}
+
+html body .quick-score,
+html body .single-pad .quick-score,
+html body .easy-score .quick-score {
+  container-type: inline-size;
+  flex-wrap: nowrap;
+  padding: 6px 2px;
+  gap: 1px;
+}
+
+html body .quick-score b {
+  font-size: clamp(15px, 34cqi, 26px) !important;
+  line-height: 1.05;
+}
+
+html body .quick-score > span:not(.score-tick) {
+  font-size: clamp(10.5px, 21cqi, 16px) !important;
+  line-height: 1.1;
+}
+
+html body .start-simple .segment {
+  container-type: inline-size;
+  font-size: clamp(14px, 22cqi, 22px) !important;
+  padding: 8px 4px;
+}
+
+html body .number-grid button,
+html body .hole-picker .hole {
+  height: auto !important;
+  min-height: 48px;
+  padding: 8px 4px;
+  font-size: clamp(15px, 4.4vw, 22px) !important;
+}
+
+/* Header & bottom nav: container-safe flex sizing so text NEVER exits box */
+html body header .header-inner {
+  overflow: hidden;
+}
+
+html body header .header-right {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+html body header .header-right > .btn.utility-image {
+  min-width: 42px !important;
+  padding: 4px 5px !important;
+  flex: 0 0 auto;
+}
+
+html body header .header-right > .btn.utility-image .utility-copy > span {
+  font-size: clamp(9.5px, 2.9vw, 11px) !important;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 740px) {
+  .two-col,
+  .settings-layout,
+  .score-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quick-grid:has(> .card) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html body .bottomnav a {
+    container-type: inline-size;
+    padding: 6px 2px !important;
+  }
+
+  html body .bottomnav a span {
+    font-size: clamp(9.5px, 16cqi, 11.5px) !important;
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+
 
 
 
