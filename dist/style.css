@@ -2367,6 +2367,295 @@ html body header .header-right > .btn.utility-image .utility-copy > span {
   }
 }
 
+/* ============================================================================
+   Full-bleed vertical viewport utilization + minimal button inner padding
+   with maximized bold typography inside every button
+   ============================================================================ */
+html, body, #app {
+  min-height: 100dvh;
+}
+
+/* Edge-hugging compact top header and bottom nav to maximize middle content */
+html body header {
+  top: 0;
+  padding: env(safe-area-inset-top) 16px 0;
+}
+
+html body header .header-inner {
+  min-height: 52px;
+  padding-block: 3px;
+  gap: 8px;
+}
+
+html body footer {
+  bottom: 0;
+  padding: 6px 16px;
+}
+
+html body main {
+  padding-top: calc(var(--header-height, 54px) + 10px);
+  padding-bottom: calc(var(--footer-height, 36px) + 16px);
+}
+
+@media (max-width: 740px) {
+  html body header {
+    padding: env(safe-area-inset-top) 8px 0 !important;
+  }
+
+  html body header .header-inner {
+    min-height: 48px !important;
+    padding-block: 3px !important;
+    gap: 4px !important;
+  }
+
+  html body header .brand img {
+    height: 34px;
+  }
+
+  html body main {
+    padding: calc(var(--header-height, 50px) + 6px) 12px calc(var(--nav-height, 54px) + 10px) !important;
+  }
+
+  html body.scoring main {
+    padding-bottom: calc(var(--nav-height, 54px) + var(--move-height, 108px) + 8px) !important;
+  }
+
+  html body .greeting {
+    margin: 0 0 6px !important;
+  }
+
+  html body .page-top {
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+
+  html body .back {
+    margin-bottom: 4px;
+  }
+
+  html body .bottomnav {
+    bottom: 0 !important;
+    height: auto !important;
+    min-height: calc(50px + env(safe-area-inset-bottom)) !important;
+    padding: 3px 3px calc(3px + env(safe-area-inset-bottom)) !important;
+    gap: 2px !important;
+  }
+
+  html body .bottomnav a {
+    padding: 3px 1px !important;
+    gap: 2px !important;
+    min-height: 44px;
+  }
+
+  html body .bottomnav a svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  html body .bottomnav a span {
+    font-size: clamp(12px, 18.5cqi, 14px) !important;
+    font-weight: 750;
+    line-height: 1.12 !important;
+    letter-spacing: -0.6px;
+  }
+
+  html body .scoring .round-move {
+    padding: 6px 12px 4px !important;
+  }
+
+  html body #toast {
+    bottom: calc(var(--nav-height, 54px) + 8px);
+  }
+
+  html body.scoring #toast {
+    bottom: calc(var(--nav-height, 54px) + var(--move-height, 108px) + 8px);
+  }
+}
+
+/* Minimal button inner padding + maximized bold legible labels inside buttons */
+html body .btn {
+  min-height: 42px;
+  padding: 4px 7px !important;
+  gap: 4px !important;
+  font-size: clamp(16.5px, calc(18.5px * var(--font-scale)), 23px);
+  font-weight: 750;
+  line-height: 1.18;
+}
+
+html body .btn.primary {
+  min-height: 46px;
+  padding: 5px 10px !important;
+  font-size: clamp(18px, calc(20px * var(--font-scale)), 24px);
+  font-weight: 800;
+}
+
+html body .btn.small {
+  min-height: 36px;
+  padding: 3px 7px !important;
+  font-size: clamp(15px, calc(16.5px * var(--font-scale)), 20px);
+}
+
+html body .back,
+html body .other-active,
+html body .text-button {
+  min-height: 34px;
+  padding: 3px 7px !important;
+  font-size: clamp(15.5px, calc(16.5px * var(--font-scale)), 20px);
+}
+
+html body :is(.secondary-options, .player-extra, .start-options, .app-invite) > summary {
+  min-height: 38px;
+  padding: 4px 8px !important;
+  font-size: clamp(16.5px, calc(17.5px * var(--font-scale)), 21px);
+  font-weight: 750;
+}
+
+/* Top utility buttons: minimal padding, big crisp 2-line label */
+html body header .header-right {
+  gap: 4px !important;
+}
+
+html body header .header-right > .btn.utility-image {
+  min-width: 44px !important;
+  min-height: 42px !important;
+  padding: 2px 4px !important;
+  gap: 1px !important;
+}
+
+html body header .header-right > .btn.utility-image svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+html body header .header-right > .btn.utility-image .utility-copy > span {
+  font-size: clamp(12px, 3.4vw, 13.5px) !important;
+  font-weight: 800;
+  line-height: 1.08 !important;
+  letter-spacing: -0.5px;
+}
+
+/* Hero CTA & Start Now */
+html body .hero .btn.primary {
+  min-height: 48px;
+  padding: 6px 12px !important;
+  font-size: clamp(20px, 5.5vw, 24px) !important;
+  font-weight: 800;
+}
+
+html body .start-now {
+  min-height: 52px;
+  padding: 6px 10px !important;
+  font-size: clamp(21px, 5.8vw, 25px) !important;
+  font-weight: 800;
+}
+
+/* Home 3 quick-cards: tight padding, large bold centered text */
+html body .quick-grid {
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+html body .quick-card {
+  min-height: 68px !important;
+  padding: 6px 3px !important;
+  gap: 4px !important;
+}
+
+html body .quick-card .quick-icon {
+  width: 30px;
+  height: 30px;
+}
+
+html body .quick-card h3 {
+  font-size: clamp(15.5px, 18.5cqi, 21px) !important;
+  font-weight: 800;
+  line-height: 1.15 !important;
+  letter-spacing: -0.6px;
+}
+
+/* Start screen segments (1명~4명, 9홀~36홀): minimal padding, big bold numbers */
+html body .start-simple .segment,
+html body .segment {
+  min-height: 48px;
+  padding: 4px 2px !important;
+  font-size: clamp(18px, 28cqi, 26px) !important;
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+/* Score entry quick-score buttons (2타~6타): minimal padding, maximum bold digits */
+html body .quick-scores {
+  gap: 4px;
+}
+
+html body .quick-score,
+html body .single-pad .quick-score,
+html body .easy-score .quick-score {
+  min-height: 50px;
+  padding: 3px 1px !important;
+  gap: 1px !important;
+}
+
+html body .quick-score b {
+  font-size: clamp(22px, 46cqi, 32px) !important;
+  font-weight: 850;
+  line-height: 1 !important;
+}
+
+html body .quick-score > span:not(.score-tick) {
+  font-size: clamp(13px, 25cqi, 18px) !important;
+  font-weight: 750;
+  line-height: 1 !important;
+}
+
+/* Score bottom bar, player picker, course actions, backup, modals */
+html body .entry-modes .btn,
+html body .pad-more .btn,
+html body .round-actions .btn,
+html body .course-card-actions .btn,
+html body .backup-row .btn,
+html body .round-move .score-actions .btn,
+html body .app-invite .btn {
+  padding: 4px 5px !important;
+  font-size: clamp(16.5px, 4.5vw, 20px) !important;
+  font-weight: 750;
+  line-height: 1.16;
+}
+
+html body .course-tools .btn {
+  padding: 4px 3px !important;
+  font-size: clamp(14.5px, 3.9vw, 18px) !important;
+  font-weight: 750;
+  line-height: 1.16;
+}
+
+html body .player-picks .pick-scorer {
+  padding: 4px 4px !important;
+  font-size: clamp(15px, 4.1vw, 18px) !important;
+  line-height: 1.16;
+}
+
+html body .number-grid button,
+html body .hole-picker .hole {
+  min-height: 46px;
+  padding: 4px 2px !important;
+  font-size: clamp(19px, 5.2vw, 26px) !important;
+  font-weight: 800;
+}
+
+html body .course-card .favorite {
+  min-height: 34px;
+  padding: 3px 6px !important;
+  font-size: clamp(15px, 4vw, 17px) !important;
+}
+
+html body .settings-layout > .stack > .card.stack .btn {
+  min-height: 42px;
+  padding: 5px 8px !important;
+  font-size: clamp(16.5px, 4.5vw, 19.5px) !important;
+}
+
+
 
 
 

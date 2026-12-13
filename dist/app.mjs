@@ -273,10 +273,10 @@ function fitButtonLabels(){
   el.style.removeProperty('font-size');
   if(!el.clientWidth)continue;
   let fs=parseFloat(getComputedStyle(el).fontSize);
-  const minFs=el.closest('header,.bottomnav')?8.5:11;
+  const minFs=el.closest('header,.bottomnav')?9.5:12;
   let tries=0;
-  while((el.scrollWidth>el.clientWidth+1)&&fs>minFs&&tries<8){
-   fs=Math.max(minFs,fs-1);
+  while((el.scrollWidth>el.clientWidth+1)&&fs>minFs&&tries<14){
+   fs=Math.max(minFs,+(fs-0.5).toFixed(1));
    el.style.setProperty('font-size',fs+'px','important');
    tries++;
   }
