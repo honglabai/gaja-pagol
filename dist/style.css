@@ -2871,6 +2871,1501 @@ html body .detail-map-links .btn {
   font-size: clamp(14px, 3.8vw, 16px) !important;
 }
 
+/* ============================================================================
+   Unified 6-Screen Design System Refresh (Nano Banana 3 Concept Alignment)
+   Fixed Top Header = Image 1 & 2 vertical icon + 1-line label frosted tiles
+   ============================================================================ */
+:root {
+  --bg: #f6faf2;
+  --line: #d7e2d4;
+  --green: #176248;
+  --deep: #15382b;
+  --ink: #15382b;
+  --muted: #52675c;
+  --mint: #e3f2e6;
+  --gold: #f4ebd0;
+}
+
+html body:not(.contrast) {
+  background: #f6faf2;
+  color: #15382b;
+}
+
+/* Fixed Top Header (Image 1 & 2 style: logo left + 3 vertical frosted glass tiles right) */
+html body header {
+  background: rgba(246, 250, 242, 0.96) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid #d5e0d2 !important;
+}
+
+html body header .header-inner {
+  min-height: 54px !important;
+  padding-block: 5px !important;
+  gap: 6px !important;
+}
+
+html body header .brand img {
+  height: 36px;
+}
+
+html body header .header-right {
+  gap: 5px !important;
+  flex-shrink: 0;
+}
+
+html body header .header-right > .btn.utility-image {
+  min-width: 54px !important;
+  min-height: 46px !important;
+  padding: 4px 5px !important;
+  gap: 3px !important;
+  border-radius: 9px !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid #d4dfd1 !important;
+  box-shadow: 0 1px 3px rgba(21, 56, 43, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  color: #15382b !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+html body header .header-right > .btn.utility-image[aria-pressed="true"] {
+  background: #e3f2e6 !important;
+  border-color: #9ec4aa !important;
+  color: #124b37 !important;
+}
+
+html body header .header-right > .btn.utility-image svg {
+  width: 17px !important;
+  height: 17px !important;
+  stroke-width: 1.9;
+  color: #1b4d3a;
+}
+
+html body header .header-right > .btn.utility-image .utility-copy {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+}
+
+html body header .header-right > .btn.utility-image .utility-copy > span {
+  font-size: clamp(10.5px, 2.85vw, 12px) !important;
+  font-weight: 750 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.45px !important;
+  white-space: nowrap !important;
+}
+
+/* Fixed Bottom Navigation (Images 1-6: calm rounded mint active tile) */
+@media (max-width: 740px) {
+  html body .bottomnav {
+    background: rgba(246, 250, 242, 0.97) !important;
+    border-top: 1px solid #d5e0d2 !important;
+    padding: 4px 5px calc(4px + env(safe-area-inset-bottom)) !important;
+    gap: 3px !important;
+  }
+
+  html body .bottomnav a {
+    border-radius: 10px !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #53685d !important;
+    padding: 4px 2px !important;
+    gap: 3px !important;
+    min-height: 46px !important;
+  }
+
+  html body .bottomnav a.active {
+    background: #dff0e3 !important;
+    color: #14533d !important;
+    box-shadow: none !important;
+  }
+
+  html body .bottomnav a svg {
+    width: 21px !important;
+    height: 21px !important;
+  }
+
+  html body .bottomnav a span {
+    font-size: clamp(11.5px, 18cqi, 13px) !important;
+    font-weight: 700 !important;
+  }
+
+  html body .bottomnav a.active span {
+    font-weight: 800 !important;
+  }
+}
+
+/* Core Tactile Glass Buttons (Primary / Neutral / Soft Mint) */
+html body:not(.contrast) .btn.primary {
+  background: linear-gradient(180deg, #1f7456 0%, #165941 62%, #134d38 100%) !important;
+  border: 1px solid #124834 !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 6px rgba(20, 83, 61, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+html body:not(.contrast) .btn.soft {
+  background: #e4f2e7 !important;
+  border: 1px solid #c3dec9 !important;
+  color: #154e39 !important;
+  border-radius: 9px !important;
+  box-shadow: 0 1px 2px rgba(21, 56, 43, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+}
+
+html body:not(.contrast) .btn:not(.primary):not(.soft):not(.danger):not(.ghost) {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid #d3ded0 !important;
+  color: #15382b !important;
+  border-radius: 9px !important;
+  box-shadow: 0 1px 3px rgba(21, 56, 43, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+/* ---------------- SCREEN 1: HOME (Image 2) ---------------- */
+html body .greeting {
+  padding: 2px 0 10px !important;
+  margin: 0 0 12px !important;
+  border-bottom: 1px solid #d7e2d4 !important;
+  align-items: center !important;
+}
+
+html body .greeting h1 {
+  font-size: clamp(19px, 5.2vw, 24px) !important;
+  font-weight: 850 !important;
+  letter-spacing: -0.8px !important;
+  color: #15382b;
+}
+
+html body .date-chip {
+  font-size: clamp(12.5px, 3.4vw, 14px) !important;
+  color: #4b6156 !important;
+  gap: 5px !important;
+  white-space: nowrap;
+}
+
+html body .date-chip svg {
+  width: 15px;
+  height: 15px;
+}
+
+html body .hero {
+  padding-bottom: 14px !important;
+  margin-bottom: 12px !important;
+  border-bottom: 1px solid #d7e2d4 !important;
+}
+
+html body:not(.contrast) .hero {
+  background:
+    linear-gradient(90deg, #f6faf2 44%, rgba(246, 250, 242, 0.88) 60%, rgba(246, 250, 242, 0.18) 100%),
+    linear-gradient(180deg, rgba(246, 250, 242, 0.2) 0%, rgba(246, 250, 242, 0) 35%, #f6faf2 98%),
+    url('/assets/background.webp') right 58% / 56% auto no-repeat #f6faf2 !important;
+}
+
+html body .hero-copy {
+  padding: 2px 0 0 !important;
+  width: 100%;
+}
+
+html body .hero .eyebrow {
+  display: inline-block;
+  background: #f4ebd0;
+  color: #6d5821;
+  font-size: clamp(12px, 3.3vw, 13.5px) !important;
+  font-weight: 750;
+  letter-spacing: -0.2px;
+  text-transform: none;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+html body .hero h2 {
+  font-size: clamp(26px, 7.2vw, 36px) !important;
+  line-height: 1.2 !important;
+  letter-spacing: -1.2px !important;
+  margin: 0 0 14px !important;
+  color: #15382b;
+}
+
+html body .hero .hero-actions {
+  width: 100%;
+}
+
+html body .hero .btn.primary {
+  width: 100%;
+  min-height: 50px !important;
+  margin-top: 0 !important;
+  font-size: clamp(18px, 5vw, 22px) !important;
+  border-radius: 11px !important;
+}
+
+/* Home 3 Quick Cards (clean white frosted tiles, crisp icon above label) */
+html body .quick-grid {
+  gap: 8px !important;
+  margin: 0 0 14px !important;
+}
+
+html body:not(.contrast) .quick-card {
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid #d5e0d2 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 6px rgba(21, 56, 43, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  min-height: 76px !important;
+  padding: 10px 4px !important;
+  gap: 6px !important;
+}
+
+html body .quick-card .quick-icon {
+  width: 28px !important;
+  height: 28px !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  color: #176248 !important;
+}
+
+html body .quick-card .quick-icon svg {
+  width: 25px;
+  height: 25px;
+  stroke-width: 1.85;
+}
+
+html body .quick-card h3 {
+  font-size: clamp(14.5px, 16cqi, 17.5px) !important;
+  font-weight: 800 !important;
+  color: #15382b;
+}
+
+/* Home recent round & compact round rows */
+html body main > section > .section-head {
+  border-top: 0 !important;
+  border-bottom: 1px solid #d7e2d4;
+  padding: 4px 0 8px !important;
+  margin: 0 0 6px !important;
+}
+
+html body .section-head h2 {
+  font-size: clamp(17.5px, 4.8vw, 20px) !important;
+  font-weight: 800;
+}
+
+html body .section-head h2 small {
+  font-weight: 500;
+  color: #5b6f64;
+  font-size: 0.8em;
+  margin-left: 4px;
+}
+
+html body .section-head a {
+  font-size: clamp(13px, 3.6vw, 15px) !important;
+  color: #3f5c4e;
+  font-weight: 700;
+}
+
+html body .round-card {
+  padding: 10px 0 !important;
+  border-bottom: 1px solid #dce6da !important;
+}
+
+html body .round-card .round-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+html body .round-card .round-body {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+html body .round-card .round-date {
+  font-size: clamp(12.5px, 3.4vw, 14px);
+  color: #566b60;
+  margin-bottom: 2px;
+}
+
+html body .round-card h3 {
+  font-size: clamp(16.5px, 4.5vw, 19px) !important;
+  font-weight: 800;
+  line-height: 1.24;
+  color: #15382b;
+}
+
+html body .round-card .round-players,
+html body .round-card .round-address {
+  font-size: clamp(12.5px, 3.4vw, 14px);
+  color: #5a6f64;
+  margin-top: 2px;
+}
+
+html body .round-card .round-side {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+html body .round-card .round-score-line {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+html body .round-card .round-score-num {
+  font-size: clamp(20px, 5.5vw, 24px);
+  font-weight: 850;
+  color: #165941;
+  line-height: 1.1;
+}
+
+html body .round-card .round-score-num span {
+  font-size: 0.78em;
+  font-weight: 800;
+}
+
+html body .round-card .round-rel {
+  background: #f4e6b8 !important;
+  color: #7d5f16 !important;
+  font-size: clamp(12px, 3.2vw, 13.5px) !important;
+  font-weight: 800;
+  padding: 2px 7px !important;
+  border-radius: 6px !important;
+}
+
+html body .round-card .round-progress {
+  font-size: 12px;
+  color: #566b60;
+  font-weight: 650;
+}
+
+html body .round-card .round-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+html body .round-card .record-owner {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+html body .round-card .record-player {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #edf2eb;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: clamp(12.5px, 3.4vw, 14px);
+  font-weight: 700;
+  color: #294538;
+  max-width: 100%;
+}
+
+html body .round-card .record-player select {
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0 2px !important;
+  min-height: 24px !important;
+  font-size: inherit !important;
+  font-weight: 750;
+  color: #15382b;
+  width: auto;
+  max-width: 130px;
+}
+
+html body .round-card .record-player-static {
+  display: inline-block;
+  background: #edf2eb;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #294538;
+}
+
+html body .round-card .round-actions {
+  margin: 0 !important;
+  flex: 0 0 auto;
+  display: flex;
+  gap: 5px;
+}
+
+html body .round-card .round-actions .btn {
+  min-height: 32px !important;
+  padding: 3px 11px !important;
+  font-size: clamp(13.5px, 3.7vw, 15px) !important;
+  border-radius: 8px !important;
+}
+
+html body .home-invite {
+  margin-top: 10px !important;
+}
+
+html body .home-invite .btn {
+  min-height: 42px !important;
+  padding: 6px 12px !important;
+  font-size: clamp(15px, 4.1vw, 17px) !important;
+}
+
+html body .footer-note {
+  margin-top: 10px !important;
+  padding-top: 8px !important;
+  font-size: 12.5px;
+}
+
+/* ---------------- SCREEN 2: START ROUND (Image 3) ---------------- */
+html body .back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 2px 0 !important;
+  min-height: 26px !important;
+  font-size: clamp(13.5px, 3.7vw, 15px) !important;
+  color: #4d6357 !important;
+  font-weight: 700;
+}
+
+html body .page-top.start-top {
+  padding-bottom: 10px !important;
+  margin-bottom: 12px !important;
+}
+
+html body .page-top.start-top h1 {
+  font-size: clamp(23px, 6.4vw, 28px) !important;
+  font-weight: 850;
+}
+
+html body .selected-course {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+  font-size: clamp(13.5px, 3.7vw, 15px);
+  color: #395747;
+  font-weight: 650;
+}
+
+html body .selected-course svg {
+  width: 16px;
+  height: 16px;
+  color: #65a624;
+}
+
+html body .start-simple .field {
+  margin-bottom: 14px !important;
+}
+
+html body .start-simple .field + .field {
+  padding-top: 12px !important;
+}
+
+html body .start-simple .field-label {
+  display: block;
+  font-size: clamp(15px, 4.1vw, 17.5px);
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: #15382b;
+}
+
+/* Connected 4-segment glass selector bar (Image 3) */
+html body:not(.contrast) .start-simple .segmented {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid #cfdcd0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 1px 3px rgba(21, 56, 43, 0.06) !important;
+  overflow: hidden;
+  padding: 0 !important;
+}
+
+html body:not(.contrast) .start-simple .segment {
+  min-height: 46px !important;
+  padding: 4px 2px !important;
+  border: 0 !important;
+  border-right: 1px solid #e1eae1 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #15382b !important;
+  font-size: clamp(16.5px, 23cqi, 21px) !important;
+  font-weight: 800 !important;
+}
+
+html body:not(.contrast) .start-simple .segment:last-child {
+  border-right: 0 !important;
+}
+
+html body:not(.contrast) .start-simple .segment.selected {
+  background: linear-gradient(180deg, #1f7456 0%, #14533d 100%) !important;
+  color: #ffffff !important;
+  border-radius: 9px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+html body .start-simple .start-now {
+  min-height: 52px !important;
+  margin: 4px 0 14px !important;
+  font-size: clamp(18.5px, 5vw, 22px) !important;
+}
+
+html body .start-simple .start-options {
+  border-top: 1px solid #d7e2d4 !important;
+  padding-top: 10px !important;
+}
+
+html body .start-simple .start-options > summary {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 4px 0 !important;
+  min-height: 36px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+}
+
+html body .start-simple .start-options > summary .summary-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: clamp(16px, 4.4vw, 18.5px);
+  font-weight: 800;
+  color: #15382b;
+}
+
+html body .start-simple .start-options > summary .opt-chip {
+  background: #e3f1e5;
+  color: #176248;
+  font-size: 12.5px;
+  font-weight: 750;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+html body .start-simple .start-options-body {
+  padding-top: 10px !important;
+}
+
+html body .start-simple .start-course-search input {
+  min-height: 40px !important;
+  padding: 6px 10px 6px 36px !important;
+  border-radius: 9px !important;
+  background: #fff !important;
+  border: 1px solid #cfdcd0 !important;
+}
+
+html body .start-simple .name-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+html body .start-simple .name-grid .name-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid #cfdcd0;
+  border-radius: 9px;
+  padding: 4px 8px;
+  margin: 0 !important;
+}
+
+html body .start-simple .name-grid .avatar {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  font-size: 12.5px;
+  font-weight: 800;
+  background: #176248 !important;
+  color: #ffffff !important;
+}
+
+html body .start-simple .name-grid input {
+  border: 0 !important;
+  background: transparent !important;
+  padding: 4px 2px !important;
+  min-height: 30px !important;
+  font-size: clamp(14.5px, 3.9vw, 16px) !important;
+  font-weight: 700;
+  width: 100%;
+  min-width: 0;
+}
+
+html body .start-simple .start-extra-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+html body .start-simple .start-reassurance {
+  border-top: 0 !important;
+  padding-top: 4px !important;
+  margin-top: 6px !important;
+  font-size: clamp(13px, 3.5vw, 14.5px);
+  color: #4c6957;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+html body .start-simple .start-reassurance svg {
+  width: 16px;
+  height: 16px;
+  color: #5ca224;
+}
+
+/* ---------------- SCREEN 3: LIVE SCORE ENTRY (Image 1) ---------------- */
+html body .hole-head {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 4px 0 8px !important;
+  margin: 0 !important;
+  border-bottom: 1px solid #d5e0d2 !important;
+  position: static !important;
+}
+
+html body .hole-head-left {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+html body .hole-course {
+  font-size: clamp(13px, 3.5vw, 14.5px) !important;
+  font-weight: 750;
+  color: #366a42 !important;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html body .hole-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin-top: 1px;
+}
+
+html body .hole-title-row h2 {
+  font-size: clamp(23px, 6.4vw, 28px) !important;
+  font-weight: 850 !important;
+  color: #15382b !important;
+  line-height: 1.15;
+}
+
+html body .hole-title-row .hole-total {
+  font-size: clamp(12.5px, 3.4vw, 14px);
+  color: #5b6f64;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+html body .hole-head-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+html body:not(.contrast) .hole-head-right .par-select select {
+  background: #e1edd2 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  padding: 4px 10px !important;
+  min-height: 32px !important;
+  font-size: clamp(13.5px, 3.7vw, 15px) !important;
+  font-weight: 800 !important;
+  color: #1a5436 !important;
+}
+
+html body .hole-head-right .score-header-actions {
+  position: relative;
+}
+
+html body .hole-head-right .score-header-actions > summary {
+  min-height: 32px !important;
+  padding: 4px 9px !important;
+  font-size: clamp(13px, 3.5vw, 14.5px) !important;
+  font-weight: 750 !important;
+  border-radius: 8px !important;
+  white-space: nowrap;
+}
+
+html body .hole-head-right .score-header-actions[open] > .row {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 40;
+  background: #ffffff;
+  border: 1px solid #cfdcd0;
+  border-radius: 11px;
+  box-shadow: 0 8px 22px rgba(21, 56, 43, 0.14);
+  padding: 8px;
+  min-width: 190px;
+  flex-direction: column;
+  gap: 6px;
+}
+
+html body .hole-tools {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 6px 0 !important;
+  border-bottom: 0 !important;
+  gap: 6px !important;
+}
+
+html body .hole-tools-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+html body .hole-tools .save-indicator {
+  font-size: clamp(13px, 3.5vw, 14.5px);
+  font-weight: 700;
+  color: #2c4b3d;
+  gap: 4px;
+}
+
+html body .hole-tools .save-indicator svg {
+  width: 16px;
+  height: 16px;
+  color: #68a828;
+}
+
+html body .hole-tools .pill {
+  background: #e3f0da !important;
+  color: #2b5d33 !important;
+  font-size: clamp(12px, 3.2vw, 13.5px) !important;
+  padding: 2px 8px !important;
+  border-radius: 999px;
+}
+
+html body .hole-tools .btn.small {
+  min-height: 30px !important;
+  padding: 2px 9px !important;
+  font-size: clamp(13px, 3.5vw, 14.5px) !important;
+}
+
+/* Connected 2-segment View Toggle ("모두 보기" | "한 명씩 입력") */
+html body:not(.contrast) .entry-modes {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 0 !important;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #cfdcd0;
+  border-radius: 9px;
+  overflow: hidden;
+  margin: 0 0 8px !important;
+}
+
+html body:not(.contrast) .entry-modes .btn {
+  min-height: 38px !important;
+  padding: 4px 6px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  font-size: clamp(14px, 3.8vw, 16px) !important;
+  font-weight: 750 !important;
+  color: #365043 !important;
+}
+
+html body:not(.contrast) .entry-modes .btn:first-child {
+  border-right: 1px solid #d5e0d2 !important;
+}
+
+html body:not(.contrast) .entry-modes .btn[aria-pressed="true"] {
+  background: #e1f0e3 !important;
+  color: #14533d !important;
+  font-weight: 800 !important;
+}
+
+/* Compact Hairline Player Score Rows (3 players visible at once!) */
+html body .score-player-list {
+  gap: 0 !important;
+  border-top: 1px solid #d7e2d4;
+}
+
+html body .score-player {
+  padding: 8px 0 9px !important;
+  margin: 0 !important;
+  border-bottom: 1px solid #dce6da !important;
+}
+
+html body .score-player .player-heading {
+  margin-bottom: 6px !important;
+  align-items: center;
+}
+
+html body .score-player .player-name {
+  gap: 7px;
+}
+
+html body .score-player .player-name .avatar {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  font-size: 13px !important;
+  font-weight: 850 !important;
+  background: #68a828 !important;
+  color: #ffffff !important;
+}
+
+html body .score-player .player-name b {
+  font-size: clamp(16.5px, 4.5vw, 19px) !important;
+  font-weight: 800;
+  color: #15382b;
+}
+
+html body .score-player .me-label {
+  background: #e3f0da;
+  color: #275e33;
+  font-size: 12px;
+  font-weight: 750;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-left: 5px;
+}
+
+html body .score-player .current-score {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+}
+
+html body .score-player .current-score strong {
+  font-size: clamp(17.5px, 4.8vw, 20px) !important;
+  font-weight: 850;
+  color: #176248;
+}
+
+html body .score-player .current-score .recorded {
+  font-size: 15px;
+  font-weight: 800;
+  color: #176248;
+}
+
+html body .score-player .current-score .unentered {
+  font-size: clamp(15px, 4.2vw, 17px);
+  font-weight: 800;
+  color: #c79532;
+}
+
+/* Single-line crisp 2타~6타 buttons (Image 1) */
+html body .quick-scores {
+  gap: 5px !important;
+  margin: 0 !important;
+}
+
+html body .quick-score,
+html body .single-pad .quick-score,
+html body .easy-score .quick-score {
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 40px !important;
+  padding: 4px 2px !important;
+  gap: 1px !important;
+  border-radius: 8px !important;
+}
+
+html body .quick-score b {
+  font-size: clamp(15px, 24cqi, 18.5px) !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+}
+
+html body .quick-score > span:not(.score-tick) {
+  font-size: clamp(13.5px, 21cqi, 16px) !important;
+  font-weight: 750 !important;
+  line-height: 1.1 !important;
+}
+
+html body .quick-score .score-tick {
+  position: static !important;
+  order: 3;
+  font-size: 13px !important;
+  font-weight: 850;
+  margin-left: 2px;
+  line-height: 1;
+}
+
+html body:not(.contrast) .quick-score.chosen {
+  background: linear-gradient(180deg, #1f7456 0%, #14533d 100%) !important;
+  border-color: #114533 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 5px rgba(20, 83, 61, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+html body .score-player .player-bottom {
+  margin-top: 6px !important;
+  font-size: clamp(12.5px, 3.4vw, 14px);
+  color: #5b6f64;
+  align-items: center;
+}
+
+html body .score-player .player-extra > summary {
+  min-height: 28px !important;
+  padding: 2px 10px !important;
+  font-size: clamp(12.5px, 3.4vw, 14px) !important;
+  font-weight: 750 !important;
+  border-radius: 7px !important;
+}
+
+html body .scoring .round-move {
+  background: rgba(246, 250, 242, 0.96) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid #d5e0d2 !important;
+  padding: 7px 12px 5px !important;
+}
+
+html body .round-move .score-actions {
+  gap: 8px !important;
+}
+
+html body .round-move .score-actions .btn {
+  min-height: 44px !important;
+  font-size: clamp(15px, 4.1vw, 17.5px) !important;
+}
+
+html body .round-move .round-save-row {
+  margin-top: 4px !important;
+  justify-content: space-around !important;
+}
+
+html body .round-move .round-save-row .btn.ghost {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  min-height: 24px !important;
+  padding: 1px 6px !important;
+  font-size: 13px !important;
+  color: #52675c !important;
+}
+
+html body .round-move .round-save-row .save-indicator {
+  font-size: 13px !important;
+  color: #3a5d43 !important;
+  font-weight: 650;
+}
+
+/* ---------------- SCREEN 4: MY RECORDS (Image 4) ---------------- */
+html body .page-top.records-top {
+  padding-bottom: 10px !important;
+  margin-bottom: 0 !important;
+  align-items: center !important;
+}
+
+html body .page-top.records-top h1 {
+  font-size: clamp(24px, 6.6vw, 28px) !important;
+  font-weight: 850;
+}
+
+html body .page-top.records-top .btn.primary.small {
+  min-height: 36px !important;
+  padding: 4px 13px !important;
+  font-size: clamp(14.5px, 4vw, 16px) !important;
+}
+
+html body .records-overview {
+  padding: 0 !important;
+  margin: 0 0 12px !important;
+  border-bottom: 1px solid #d7e2d4 !important;
+}
+
+html body .record-totals {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  padding: 12px 0 !important;
+  margin: 0 !important;
+}
+
+html body .record-totals .stat {
+  text-align: center !important;
+  padding: 2px 4px !important;
+  border-right: 1px solid #dce6da;
+}
+
+html body .record-totals .stat:last-child {
+  border-right: 0;
+}
+
+html body .record-totals .stat span {
+  display: block;
+  font-size: clamp(12.5px, 3.4vw, 14px);
+  color: #586d62;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+html body .record-totals .stat strong {
+  font-size: clamp(20px, 5.6vw, 25px) !important;
+  font-weight: 850;
+  color: #165941;
+  line-height: 1.15;
+}
+
+html body .record-totals .stat strong small {
+  font-size: 0.72em;
+  font-weight: 800;
+}
+
+html body .record-expand-bar {
+  border-top: 1px solid #e3ebe1;
+  padding: 8px 0 10px;
+  text-align: center;
+}
+
+html body .record-expand-bar .record-expand-btn {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #154e39 !important;
+  font-size: clamp(14.5px, 4vw, 16px) !important;
+  font-weight: 800 !important;
+  min-height: 26px !important;
+  padding: 2px 6px !important;
+}
+
+html body .record-expand-bar .record-scope {
+  margin-top: 2px;
+  font-size: clamp(12px, 3.2vw, 13.5px);
+  color: #5b6f64;
+}
+
+html body .records-search {
+  margin: 0 0 12px !important;
+}
+
+html body .records-search .searchbox input {
+  background: #ffffff !important;
+  border: 1px solid #cfdcd0 !important;
+  border-radius: 10px !important;
+  min-height: 42px !important;
+  font-size: clamp(14.5px, 4vw, 16px) !important;
+}
+
+html body .records-sec-head {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  padding: 2px 0 4px !important;
+  margin: 0 !important;
+}
+
+/* ---------------- SCREEN 5: COURSES & BOOKING (Image 5 polish) ---------------- */
+html body .course-filters label {
+  background: #ffffff;
+  border: 1px solid #cfdcd0;
+  border-radius: 9px;
+  padding: 0 8px !important;
+  min-height: 36px;
+  justify-content: space-between;
+}
+
+html body .course-filters label span {
+  font-size: clamp(13px, 3.5vw, 14.5px);
+  color: #63786d;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+html body .course-filters select {
+  border: 0 !important;
+  background: transparent !important;
+  text-align: right;
+  text-align-last: right;
+  font-weight: 800;
+  color: #15382b;
+  padding: 2px 2px !important;
+  min-height: 32px !important;
+}
+
+html body .course-card .favorite.on svg {
+  fill: #d4a12a;
+  stroke: #b58414;
+}
+
+/* ---------------- SCREEN 6: SETTINGS (Image 6) ---------------- */
+html body .page-top.settings-top {
+  padding-bottom: 10px !important;
+  margin-bottom: 4px !important;
+}
+
+html body .page-top.settings-top h1 {
+  font-size: clamp(24px, 6.6vw, 28px) !important;
+  font-weight: 850;
+}
+
+html body .settings-layout {
+  gap: 0 !important;
+}
+
+html body .settings-layout > .stack {
+  gap: 0 !important;
+}
+
+html body .settings-section {
+  padding: 12px 0 14px !important;
+  margin: 0 !important;
+  border-bottom: 1px solid #d7e2d4 !important;
+}
+
+html body .settings-section:last-child {
+  border-bottom: 0 !important;
+  padding-bottom: 18px !important;
+}
+
+html body .settings-section h2 {
+  font-size: clamp(17.5px, 4.8vw, 20px) !important;
+  font-weight: 850;
+  margin-bottom: 10px !important;
+  color: #15382b;
+}
+
+html body .settings-section .setting-row {
+  padding: 8px 0 !important;
+  border: 0 !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+html body .settings-section .setting-row h3 {
+  font-size: clamp(15.5px, 4.2vw, 17.5px) !important;
+  font-weight: 800;
+  color: #15382b;
+}
+
+html body .settings-section .setting-row p {
+  font-size: clamp(12.5px, 3.4vw, 14px) !important;
+  color: #5b6f64;
+  margin-top: 2px;
+}
+
+html body .settings-section .font-adjuster {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px !important;
+  flex-shrink: 0;
+}
+
+html body .settings-section .font-arrow {
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+  border-radius: 8px !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+}
+
+html body .settings-section .font-example {
+  display: inline-flex;
+  flex-direction: row !important;
+  align-items: baseline;
+  gap: 3px;
+  min-width: 0 !important;
+  white-space: nowrap;
+}
+
+html body .settings-section .font-example span {
+  font-weight: 800;
+  color: #15382b;
+}
+
+html body .settings-section .font-example small {
+  font-size: 13px;
+  font-weight: 700;
+  color: #2f4b3d;
+}
+
+/* Crisp modern pill switches (Image 6) */
+html body:not(.contrast) .toggle {
+  width: 48px !important;
+  min-width: 48px !important;
+  height: 28px !important;
+  border-radius: 999px !important;
+  background: #d5dcd6 !important;
+  border: 0 !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1) !important;
+  padding: 0 !important;
+}
+
+html body:not(.contrast) .toggle::after {
+  width: 22px !important;
+  height: 22px !important;
+  top: 3px !important;
+  left: 3px !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+}
+
+html body:not(.contrast) .toggle.on {
+  background: #176248 !important;
+}
+
+html body:not(.contrast) .toggle.on::after {
+  transform: translateX(20px) !important;
+}
+
+html body .settings-summary {
+  font-size: clamp(13px, 3.6vw, 14.5px);
+  color: #53685d;
+  margin: 0 0 10px !important;
+}
+
+html body .settings-links {
+  gap: 7px !important;
+}
+
+html body:not(.contrast) .settings-row-btn {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  min-height: 44px !important;
+  padding: 9px 12px !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid #d5e0d2 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 1px 2px rgba(21, 56, 43, 0.04) !important;
+  color: #15382b !important;
+  font-size: clamp(15px, 4.1vw, 17px) !important;
+  font-weight: 750 !important;
+}
+
+html body .settings-row-btn .row-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+html body .settings-row-btn .row-label svg {
+  width: 19px;
+  height: 19px;
+  color: #176248;
+}
+
+html body .settings-row-btn .row-chevron svg {
+  width: 17px;
+  height: 17px;
+  color: #93a49a;
+}
+
+html body:not(.contrast) .settings-row-btn.danger {
+  background: #fdf0f0 !important;
+  border-color: #efcccc !important;
+  color: #a62b2b !important;
+}
+
+html body .settings-row-btn.danger .row-label svg,
+html body .settings-row-btn.danger .row-chevron svg {
+  color: #b83838;
+}
+
+/* Micro-polish fixes from visual audit */
+html body .greeting .date-chip {
+  display: inline-flex !important;
+}
+
+html body .start-simple .start-options > summary {
+  justify-content: space-between !important;
+  text-align: left !important;
+}
+
+html body .start-simple .start-options > summary .summary-left {
+  margin-right: auto;
+}
+
+html body .record-totals .stat strong small {
+  display: inline !important;
+  margin-left: 1px;
+}
+
+html body .record-expand-bar .record-expand-btn {
+  text-decoration: none !important;
+}
+
+html body .course-filters select {
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+html body .settings-section {
+  border-top: 0 !important;
+}
+
+html body .settings-section .setting-row {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+html body .settings-section .setting-row > div:first-child {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+html body .settings-section .setting-row p {
+  display: block !important;
+}
+
+html body:not(.contrast) .toggle::after {
+  border-radius: 999px !important;
+}
+
+/* Final precision fixes across Score, Records, Start, and Settings */
+html body .round-card {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+}
+
+html body .round-card .round-top {
+  width: 100% !important;
+}
+
+html body .round-card .round-foot {
+  width: 100% !important;
+}
+
+html body .hole-head {
+  flex-wrap: nowrap !important;
+}
+
+html body .hole-head-right .score-header-actions > summary,
+html body .score-player .player-extra > summary {
+  list-style: none !important;
+}
+
+html body .hole-head-right .score-header-actions > summary::-webkit-details-marker,
+html body .score-player .player-extra > summary::-webkit-details-marker,
+html body .hole-head-right .score-header-actions > summary::before,
+html body .score-player .player-extra > summary::before {
+  display: none !important;
+  content: none !important;
+}
+
+html body .hole-head-right .par-select select {
+  box-shadow: none !important;
+}
+
+html body .score-player .player-name {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  min-width: 0;
+}
+
+html body .score-player .player-name .avatar {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 999px !important;
+  flex-shrink: 0 !important;
+}
+
+html body .score-player .player-name b {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+html body .score-player .me-label {
+  display: inline-block !important;
+  margin-left: 0 !important;
+}
+
+html body .score-player .current-score {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: baseline !important;
+  gap: 3px !important;
+  white-space: nowrap !important;
+}
+
+html body .score-player .current-score .recorded {
+  display: inline !important;
+}
+
+html body .start-simple .name-grid input {
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+html body .start-simple .start-options > summary {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  width: 100% !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+html body .start-simple .start-options > summary::before {
+  display: none !important;
+  content: none !important;
+}
+
+html body .settings-layout > .stack,
+html body .settings-layout > .stack > .card {
+  border-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+html body .settings-section .setting-row.font-row {
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+}
+
+html body .settings-section .font-adjuster {
+  width: auto !important;
+  flex: 0 0 auto !important;
+}
+
+html body .settings-section .setting-row {
+  padding: 6px 0 !important;
+}
+
+html body .settings-section .setting-row + .setting-row {
+  border-top: 0 !important;
+}
+
+html body .settings-section {
+  padding: 10px 0 12px !important;
+}
+
+
+
+
 
 
 
