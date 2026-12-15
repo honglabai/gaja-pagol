@@ -4363,6 +4363,74 @@ html body .settings-section {
   padding: 10px 0 12px !important;
 }
 
+/* Courses: compact rectangular course boxes + single-row 3-button action bar */
+html body .course-grid {
+  row-gap: 5px !important;
+  column-gap: 8px !important;
+  margin: 2px 0 0 !important;
+}
+
+html body:not(.contrast) .course-card {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid #cfdcd0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 1px 2px rgba(21, 56, 43, 0.05) !important;
+  padding: 6px 7px !important;
+  margin: 0 !important;
+}
+
+html body.contrast .course-card {
+  background: #ffffff !important;
+  border: 1.5px solid var(--line) !important;
+  border-radius: 10px !important;
+  padding: 6px 7px !important;
+  margin: 0 !important;
+}
+
+html body .course-card .row {
+  margin: 0 0 2px !important;
+}
+
+html body .course-card h2 {
+  margin: 0 0 1px !important;
+  font-size: clamp(16.5px, 4.5vw, 19px) !important;
+  line-height: 1.18 !important;
+}
+
+html body .course-card .course-address {
+  margin: 0 0 5px !important;
+  font-size: clamp(13px, 3.5vw, 14.5px) !important;
+  line-height: 1.22 !important;
+}
+
+html body .course-card-actions {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  margin: 0 !important;
+}
+
+html body .course-card-actions .btn:last-child {
+  grid-column: auto !important;
+}
+
+html body .course-card-actions .btn {
+  min-height: 34px !important;
+  padding: 2px 3px !important;
+  gap: 2px !important;
+  font-size: clamp(14px, 3.85vw, 16.5px) !important;
+  font-weight: 800 !important;
+  line-height: 1.12 !important;
+  white-space: nowrap !important;
+  border-radius: 8px !important;
+}
+
+html body .course-card-actions .btn svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+
 
 
 
