@@ -4430,6 +4430,623 @@ html body .course-card-actions .btn svg {
   height: 14px !important;
 }
 
+/* ============================================================================
+   Vibrant Emerald Park-Golf Theme & 3D Brand Refresh (Images 1-5)
+   ============================================================================ */
+:root {
+  --bg: #f4f9f5;
+  --line: #d6e6da;
+  --green: #189145;
+  --deep: #124b29;
+  --ink: #132c1e;
+  --muted: #53695b;
+  --mint: #e6f6ec;
+}
+
+html body:not(.contrast) {
+  background: #f4f9f5 !important;
+  color: #132c1e !important;
+}
+
+html body header {
+  background: rgba(244, 249, 245, 0.96) !important;
+  border-bottom: 1px solid #d4e5d8 !important;
+}
+
+/* Top-left 3D Park-Golf Brand Emblem + Bold Wordmark */
+html body header .brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-width: 0;
+}
+
+html body header .brand .brand-icon {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 9px !important;
+  object-fit: cover;
+  box-shadow: 0 2px 6px rgba(18, 92, 42, 0.22);
+  flex-shrink: 0;
+}
+
+html body header .brand .brand-name {
+  font-size: clamp(19px, 5.2vw, 23px) !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.9px !important;
+  color: #126b35 !important;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* Vibrant Emerald Primary & Soft Mint Buttons */
+html body:not(.contrast) .btn.primary {
+  background: linear-gradient(180deg, #24ab56 0%, #188c43 65%, #137638 100%) !important;
+  border: 1px solid #126e34 !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 8px rgba(24, 140, 67, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+html body:not(.contrast) .btn.soft {
+  background: #e6f6ec !important;
+  border: 1px solid #bee4cb !important;
+  color: #136d36 !important;
+}
+
+@media (max-width: 740px) {
+  html body .bottomnav {
+    background: rgba(255, 255, 255, 0.97) !important;
+    border-top: 1px solid #d4e5d8 !important;
+  }
+
+  html body .bottomnav a.active {
+    background: #e4f5ea !important;
+    color: #147a3b !important;
+  }
+}
+
+html body .quick-card .quick-icon {
+  color: #189145 !important;
+}
+
+html body .round-card .round-score-num,
+html body .record-totals .stat strong,
+html body .record-expand-bar .record-expand-btn {
+  color: #15803d !important;
+}
+
+/* Start Screen: 2x2 Interactive Player Count Cards (Image 3) */
+html body .start-subtitle {
+  font-size: clamp(13px, 3.6vw, 15px);
+  font-weight: 700;
+  color: #189145;
+  margin-bottom: 2px;
+}
+
+html body .start-simple .field-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+html body .start-simple .field-label svg {
+  width: 18px;
+  height: 18px;
+  color: #189145;
+}
+
+html body .player-count-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+html body .player-card-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 78px;
+  padding: 10px 8px;
+  background: #ffffff;
+  border: 1.5px solid #d5e5d9;
+  border-radius: 13px;
+  box-shadow: 0 2px 6px rgba(18, 92, 42, 0.05);
+  color: #132c1e;
+  text-align: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+}
+
+html body .player-card-btn .pc-icon {
+  width: 28px;
+  height: 28px;
+  stroke: #566f60;
+  stroke-width: 1.8;
+  fill: none;
+}
+
+html body .player-card-btn strong {
+  font-size: clamp(16px, 4.4vw, 18.5px);
+  font-weight: 850;
+  line-height: 1.15;
+}
+
+html body .player-card-btn small {
+  font-size: clamp(12px, 3.2vw, 13.5px);
+  color: #5b7264;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+html body .player-card-btn.selected {
+  background: #eaf8ef !important;
+  border: 2px solid #189145 !important;
+  box-shadow: 0 3px 10px rgba(24, 145, 69, 0.14);
+}
+
+html body .player-card-btn.selected .pc-icon {
+  stroke: #147a3b;
+}
+
+html body .player-card-btn.selected strong {
+  color: #116632;
+}
+
+html body:not(.contrast) .start-simple .segment.selected {
+  background: linear-gradient(180deg, #24ab56 0%, #16833e 100%) !important;
+}
+
+html body .start-simple .name-grid .avatar {
+  background: #189145 !important;
+}
+
+/* Score Screen: Course Badge + Emerald Progress Bar + Big -/+ Stepper (Images 2 & 4) */
+html body .hole-title-row {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+html body .hole-title-row h2 {
+  font-size: clamp(20px, 5.5vw, 24px) !important;
+}
+
+html body .course-hole-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #e4f5ea;
+  color: #147a3b;
+  font-size: clamp(12px, 3.2vw, 13.5px);
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+html body .course-hole-chip svg {
+  width: 13px;
+  height: 13px;
+}
+
+html body .hole-progress-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0 4px;
+}
+
+html body .hole-progress-track {
+  flex: 1 1 auto;
+  height: 7px;
+  background: #dfe9e2;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+html body .hole-progress-track i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #26b85a, #16863f);
+  border-radius: 999px;
+}
+
+html body .hole-progress-bar span {
+  font-size: 13px;
+  font-weight: 800;
+  color: #175d32;
+  white-space: nowrap;
+}
+
+/* Image 4 Single-Player / One-by-One Hero Stepper Card */
+html body .big-score-card {
+  background: #ffffff;
+  border: 1px solid #d5e6da;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px rgba(18, 92, 42, 0.08);
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+html body .big-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+html body .big-card-head .avatar {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  border-radius: 999px;
+  background: #189145 !important;
+  color: #ffffff !important;
+  font-size: 14px;
+  font-weight: 850;
+}
+
+html body .big-card-head b {
+  font-size: clamp(18px, 5vw, 21px);
+  font-weight: 850;
+  color: #132c1e;
+}
+
+html body .big-card-head .me-pill {
+  background: #189145;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+html body .big-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 8px;
+}
+
+html body .step-circle {
+  width: 66px;
+  height: 66px;
+  min-width: 66px;
+  border-radius: 999px;
+  border: 0;
+  color: #ffffff;
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+}
+
+html body .step-circle.minus {
+  background: linear-gradient(180deg, #f56b60 0%, #e44c41 100%);
+}
+
+html body .step-circle.plus {
+  background: linear-gradient(180deg, #2cc762 0%, #199e49 100%);
+}
+
+html body .big-score-readout {
+  text-align: center;
+  flex: 1 1 auto;
+}
+
+html body .big-score-readout strong {
+  display: block;
+  font-size: clamp(44px, 12.5vw, 56px);
+  font-weight: 900;
+  color: #132c1e;
+  line-height: 1;
+}
+
+html body .big-score-readout strong small {
+  font-size: 0.44em;
+  font-weight: 800;
+  margin-left: 2px;
+  color: #365041;
+}
+
+html body .big-score-readout span {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #5b7264;
+}
+
+/* 9-Hole Mini Scorecard Strip (Image 4) */
+html body .mini-hole-strip {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 2px;
+  background: #f5faf6;
+  border: 1px solid #d5e5d9;
+  border-radius: 10px;
+  padding: 4px 3px;
+}
+
+html body .mini-hole {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 1px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #132c1e;
+}
+
+html body .mini-hole span {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #5b7264;
+  line-height: 1;
+}
+
+html body .mini-hole b {
+  font-size: 14px;
+  font-weight: 850;
+  line-height: 1.1;
+}
+
+html body .mini-hole.current {
+  background: #189145;
+  color: #ffffff;
+}
+
+html body .mini-hole.current span {
+  color: #dff7e7;
+}
+
+/* Multi-Player Clean White Cards + Inline -/+ Steppers (Image 2) */
+html body .score-player-list {
+  gap: 7px !important;
+  border-top: 0 !important;
+}
+
+html body:not(.contrast) .score-player {
+  background: #ffffff !important;
+  border: 1px solid #d5e5d9 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 6px rgba(18, 92, 42, 0.05) !important;
+  padding: 8px 9px !important;
+}
+
+html body .score-player .player-name .avatar {
+  background: #189145 !important;
+}
+
+html body .score-player .me-label {
+  background: #189145 !important;
+  color: #ffffff !important;
+  border-radius: 5px !important;
+}
+
+html body .inline-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+html body .mini-step {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  border-radius: 8px;
+  border: 0;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+html body .mini-step.minus {
+  background: #ef5a50;
+}
+
+html body .mini-step.plus {
+  background: #22b355;
+}
+
+html body:not(.contrast) .quick-score.chosen {
+  background: linear-gradient(180deg, #24ab56 0%, #16833e 100%) !important;
+  border-color: #126e34 !important;
+}
+
+/* Image 5 Real-Time Medal Leaderboard */
+html body .rank-head {
+  display: grid;
+  grid-template-columns: 52px 1fr 64px 66px;
+  align-items: center;
+  padding: 6px 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #5b7264;
+  border-bottom: 1px solid #dce8df;
+  margin-bottom: 6px;
+}
+
+html body .rank-head span:nth-child(3),
+html body .rank-head span:nth-child(4) {
+  text-align: center;
+}
+
+html body .rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+html body .rank-row {
+  display: grid;
+  grid-template-columns: 52px 1fr 64px 66px;
+  align-items: center;
+  padding: 9px 10px;
+  background: #ffffff;
+  border: 1px solid #d5e5d9;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(18, 92, 42, 0.06);
+}
+
+html body .medal {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+html body .medal.gold {
+  background: linear-gradient(180deg, #ffe27a 0%, #eab52e 100%);
+  color: #6b4700;
+  border: 2px solid #f7ca44;
+  box-shadow: 0 2px 5px rgba(234, 181, 46, 0.35);
+}
+
+html body .medal.silver {
+  background: linear-gradient(180deg, #eff3f6 0%, #c6d0d8 100%);
+  color: #3d4d58;
+  border: 2px solid #d3dce3;
+}
+
+html body .medal.bronze {
+  background: linear-gradient(180deg, #f3be96 0%, #c87b47 100%);
+  color: #5b2e0e;
+  border: 2px solid #df9b6a;
+}
+
+html body .medal.plain {
+  background: #f6faf7;
+  color: #465d4f;
+  border: 1.5px solid #cbd9cf;
+}
+
+html body .rank-name {
+  font-size: clamp(16px, 4.4vw, 18.5px);
+  font-weight: 850;
+  color: #132c1e;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html body .rel-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 850;
+  min-width: 48px;
+  margin: 0 auto;
+}
+
+html body .rel-badge.under {
+  background: #22b355;
+  color: #ffffff;
+}
+
+html body .rel-badge.even {
+  background: #e5efe8;
+  color: #2f553e;
+}
+
+html body .rel-badge.over {
+  background: #fde2e1;
+  color: #d64545;
+}
+
+html body .rank-total {
+  text-align: right;
+  font-size: clamp(17.5px, 4.8vw, 20px);
+  font-weight: 900;
+  color: #132c1e;
+  white-space: nowrap;
+}
+
+html body:not(.contrast) .toggle.on {
+  background: #189145 !important;
+}
+
+/* Override generic glass button specificity for Image 2 & 4 coral/emerald steppers and active mini-hole */
+html body:not(.contrast) button.step-circle {
+  width: 66px !important;
+  height: 66px !important;
+  min-width: 66px !important;
+  min-height: 66px !important;
+  border-radius: 999px !important;
+  border: 0 !important;
+  color: #ffffff !important;
+  padding: 0 !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16) !important;
+}
+
+html body:not(.contrast) button.step-circle.minus {
+  background: linear-gradient(180deg, #f56b60 0%, #e44c41 100%) !important;
+}
+
+html body:not(.contrast) button.step-circle.plus {
+  background: linear-gradient(180deg, #2cc762 0%, #199e49 100%) !important;
+}
+
+html body:not(.contrast) button.mini-step {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+  border-radius: 8px !important;
+  border: 0 !important;
+  color: #ffffff !important;
+  padding: 0 !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12) !important;
+}
+
+html body:not(.contrast) button.mini-step.minus {
+  background: #ef5a50 !important;
+}
+
+html body:not(.contrast) button.mini-step.plus {
+  background: #22b355 !important;
+}
+
+html body:not(.contrast) button.mini-hole {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html body:not(.contrast) button.mini-hole.current {
+  background: #189145 !important;
+  color: #ffffff !important;
+}
+
+html body:not(.contrast) button.mini-hole.current span,
+html body:not(.contrast) button.mini-hole.current b {
+  color: #ffffff !important;
+}
+
+
+
 
 
 
