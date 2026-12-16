@@ -10,7 +10,4 @@
   <symbol id="text-size" viewBox="0 0 24 24">
     <path d="M4 5h13M10.5 5v14M7 19h7m5-8v7m-3.5-3.5h7"/>
   </symbol>
-  <symbol id="voice" viewBox="0 0 24 24">
-    <path d="M3 9h4l5-4v14l-5-4H3zM16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/>
-  </symbol>
 </svg>
