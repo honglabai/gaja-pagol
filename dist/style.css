@@ -5387,6 +5387,22 @@ html body table.scorecard-table td button {
   border-radius: 8px !important;
 }
 
+/* Align "내 이름" and "기본 파" in start-extra-row with identical top divider and height */
+html body .start-simple .start-extra-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin-top: 10px !important;
+  align-items: start !important;
+}
+
+html body .start-simple .start-extra-row > .field {
+  padding-top: 12px !important;
+  border-top: 1px solid #d9e4dc !important;
+  margin-bottom: 0 !important;
+}
+
+
 
 
 

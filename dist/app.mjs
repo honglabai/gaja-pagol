@@ -104,17 +104,15 @@ function utilityButton(glyph, lines, action, cls, attributes='') {
  return btn(utilityIcon(glyph)+`<span class="utility-copy">${label}</span>`,action,`utility-image ${cls}`,attributes);
 }
 function appPromotionButton(header=false) {
- const install = promotionAction(standalone(),appInstalled)==='install';
- const action = install?'install':'invite-app';
- const label = install?'홈 화면에 추가':'친구에게 알려주기';
+ const label = '홈공유';
  if (header) {
-  return utilityButton(install?'install':'tell',install?['홈 추가']:['알려주기'],action,'header-install',`aria-label="${label}"`);
+  return utilityButton('tell',['홈공유'],'invite-app','header-install',`aria-label="홈공유 · Google Play 앱 연결 및 공유"`);
  }
- return btn(`<span class="row-label">${icon('share')}<span>${label}</span></span><span class="row-chevron">${icon('chevron')}</span>`,action,'full ghost settings-row-btn',`aria-label="${label}"`);
+ return btn(`<span class="row-label">${icon('share')}<span>${label} · 친구에게 알려주기</span></span><span class="row-chevron">${icon('chevron')}</span>`,'invite-app','full ghost settings-row-btn',`aria-label="홈공유 · 친구에게 알려주기"`);
 }
 function chromeNotice(){return !chromePromptDismissed&&needsChromePrompt(navigator.userAgent,location.search)?`<section id="chrome-open-notice" class="card chrome-open-notice" aria-label="Chrome으로 열기"><b>Chrome에서 가자, 파골! 열기</b><div class="row"><a class="btn primary" href="${esc(chromeLink(navigator.userAgent))}">Chrome으로 열기 ↗</a>${btn('그대로 사용','dismiss-chrome','small ghost')}</div><p class="tiny muted">Chrome이 설치돼 있어야 열 수 있어요. 안 열리면 카카오톡 메뉴의 ‘다른 브라우저로 열기’를 이용하세요.</p></section>`:'';}
 function track(name,kind='app'){try{growthEvent(localStorage,name,kind);}catch{}}
-function inviteApp(){track('share_intent');modal('친구에게 알려주기',`<div class="app-invite"><p>친구도 큰 버튼으로 점수를 편하게 적어요.<br>가입 없이 바로 시작할 수 있어요.</p><label for="app-invite-link">Google Play 앱 주소</label><input id="app-invite-link" readonly value="${esc(PLAY_STORE_URL)}"><div class="row">${btn('링크 복사','copy-app-link','primary grow')}${btn(icon('share')+' SNS로 보내기','share-app','grow')}</div><details><summary>옆 사람에게 QR 보여주기</summary><img class="invite-qr" src="/assets/share-qr.png" width="280" height="280" alt="가자 파골 Google Play 앱 QR"><p class="tiny">가자, 파골! · Google Play</p></details></div>`);}
+function inviteApp(){track('share_intent');modal('홈공유 · 친구에게 알려주기',`<div class="app-invite"><p>친구도 큰 버튼으로 점수를 편하게 적어요.<br>가입 없이 바로 시작할 수 있어요.</p><label for="app-invite-link">Google Play 앱 주소</label><input id="app-invite-link" readonly value="${esc(PLAY_STORE_URL)}"><a class="btn primary full" href="${esc(PLAY_STORE_URL)}" target="_blank" rel="noopener">Google Play 앱 열기 ↗</a><div class="row">${btn('링크 복사','copy-app-link','soft grow')}${btn(icon('share')+' SNS로 보내기','share-app','grow')}</div><details><summary>옆 사람에게 QR 보여주기</summary><img class="invite-qr" src="/assets/share-qr.png" width="280" height="280" alt="가자 파골 Google Play 앱 QR"><p class="tiny">가자, 파골! · Google Play</p></details></div>`);}
 function sharedCoursePage(){const c=courses().find(x=>x.id===location.hash.split('/')[1]);if(!c)return `<section class="card"><h1>구장을 찾지 못했어요</h1>${link('구장 찾기','courses','primary')}</section>`;return `<section class="card shared-course"><span class="eyebrow">이 구장, 같이 가요!</span><h1>${esc(c.name)}</h1><p>${esc(c.address)}</p>${c.holes?`<p>${c.holes}홀</p>`:''}<div class="stack">${btn('예약·이용 안내','course-detail','',`data-id="${esc(c.id)}"`)}${btn('여기서 점수 기록','course-start','primary',`data-id="${esc(c.id)}"`)}${btn('친구에게 구장 보내기','share-course','soft',`data-id="${esc(c.id)}"`)}</div><p class="tiny">가입 없이 함께 점수를 기록해요.</p></section>`;}
 function sendCourse(id){const c=courses().find(x=>x.id===id);if(!c)return;track('share_intent','course');share(`⛳ 이 구장, 같이 가요!\n${c.name}\n${c.address}\n${c.holes?c.holes+'홀\n':''}구장 확인 · 점수 기록\n${directory.some(x=>x.id===id)?shareLink('course',id):shareLink('app')}`,'가자, 파골!','course');}
 let shareFullNames=false;
@@ -131,7 +129,7 @@ function header() {
  }).join('');
  return `<header><div class="header-inner">
   <a class="brand" href="#home">
-   <img class="brand-icon" src="/assets/icon-192.png" alt="" width="36" height="36" fetchpriority="high"><span class="brand-name">가자, 파골!</span>
+   <img class="brand-icon" src="/assets/app-icon-3d.png" alt="가자, 파골! 앱 아이콘" width="36" height="36" fetchpriority="high"><span class="brand-name">가자, 파골!</span>
   </a>
   <nav class="topnav" aria-label="주 메뉴">${mainMenu}</nav>
   <div class="header-right">
@@ -283,8 +281,7 @@ function syncChrome(route){
   else a.removeAttribute('aria-current');
  });
  const promoBtn=$('#app > header .header-install');
- const desiredAction=promotionAction(standalone(),appInstalled);
- if(promoBtn&&promoBtn.dataset.action!==desiredAction){
+ if(promoBtn&&promoBtn.dataset.action!=='invite-app'){
   promoBtn.outerHTML=appPromotionButton(true);
  }
 }
