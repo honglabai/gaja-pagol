@@ -6387,6 +6387,380 @@ html body.contrast button.mini-step {
   line-height: 1 !important;
 }
 
+/* ============================================================================
+   High-Contrast Mode: Color & Contrast ONLY (100% Identical Layout & Shapes)
+   ============================================================================ */
+html body.contrast {
+  --bg: #ffffff;
+  --line: #234734;
+  --green: #004d2c;
+  --deep: #002e1a;
+  --ink: #05140c;
+  --muted: #1e3b2c;
+  --mint: #e1f2e7;
+  background: #ffffff !important;
+  color: #05140c !important;
+}
+
+html body.contrast .tiny {
+  font-size: var(--fs-caption) !important;
+}
+
+html body.contrast header {
+  background: #ffffff !important;
+  border-bottom: 2px solid #0f3d26 !important;
+}
+
+html body.contrast header .brand .brand-name {
+  color: #004d2c !important;
+}
+
+html body.contrast header .header-right > .btn.utility-image {
+  background: #ffffff !important;
+  border: 2px solid #0f3d26 !important;
+  color: #05140c !important;
+  box-shadow: none !important;
+}
+
+html body.contrast header .header-right > .btn.header-font[data-font-tier="md"],
+html body.contrast header .header-right > .btn.header-font[data-font-tier="lg"] {
+  background: #dff2e6 !important;
+  border-color: #004d2c !important;
+}
+
+@media (max-width: 740px) {
+  html body.contrast .bottomnav {
+    background: #ffffff !important;
+    border-top: 2px solid #0f3d26 !important;
+  }
+
+  html body.contrast .bottomnav a {
+    color: #1e3b2c !important;
+  }
+
+  html body.contrast .bottomnav a.active {
+    background: #dff2e6 !important;
+    color: #004d2c !important;
+    border: 1.5px solid #004d2c !important;
+  }
+}
+
+/* Preserve exact pill toggle size, position, and animation in BOTH Normal & High Contrast */
+html body:not(.contrast) .toggle {
+  width: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+}
+
+html body.contrast .toggle {
+  width: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  border-radius: 999px !important;
+  background: #73877b !important;
+  border: 2px solid #05140c !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  position: relative !important;
+  flex-shrink: 0 !important;
+}
+
+html body.contrast .toggle::after {
+  content: '' !important;
+  position: absolute !important;
+  width: 20px !important;
+  height: 20px !important;
+  top: 2px !important;
+  left: 2px !important;
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  border: 1.5px solid #05140c !important;
+  box-shadow: none !important;
+  transform: translateX(0) !important;
+}
+
+html body.contrast .toggle.on {
+  background: #004d2c !important;
+  border-color: #002e1a !important;
+}
+
+html body.contrast .toggle.on::after {
+  left: 2px !important;
+  transform: translateX(20px) !important;
+}
+
+/* Preserve exact Settings row button alignment (left icon+text, right chevron) */
+html body.contrast .settings-row-btn {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  background: #ffffff !important;
+  border: 2px solid #0f3d26 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  color: #05140c !important;
+}
+
+html body.contrast .settings-row-btn .row-label svg {
+  color: #004d2c !important;
+}
+
+html body.contrast .settings-row-btn .row-chevron svg {
+  color: #0f3d26 !important;
+}
+
+html body.contrast .settings-row-btn.danger {
+  background: #fff2f2 !important;
+  border-color: #9e1616 !important;
+  color: #8f1111 !important;
+}
+
+html body.contrast .settings-row-btn.danger .row-label svg,
+html body.contrast .settings-row-btn.danger .row-chevron svg {
+  color: #9e1616 !important;
+}
+
+/* Preserve exact button & card layout across all screens in High Contrast */
+html body.contrast .btn.primary {
+  background: #004d2c !important;
+  border: 2px solid #002e1a !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+html body.contrast .btn.soft {
+  background: #dff2e6 !important;
+  border: 2px solid #004d2c !important;
+  color: #003820 !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+
+html body.contrast .btn:not(.primary):not(.soft):not(.danger):not(.ghost) {
+  background: #ffffff !important;
+  border: 2px solid #0f3d26 !important;
+  color: #05140c !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+
+html body.contrast .btn.danger {
+  background: #fff2f2 !important;
+  border: 2px solid #9e1616 !important;
+  color: #8f1111 !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+
+html body.contrast .hero {
+  background: #f2f8f4 !important;
+  border-bottom: 2px solid #0f3d26 !important;
+}
+
+html body.contrast .quick-card {
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+  background: #ffffff !important;
+  border: 2px solid #0f3d26 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+html body.contrast .quick-card h3 {
+  color: #05140c !important;
+}
+
+html body.contrast .quick-card .quick-icon {
+  color: #004d2c !important;
+}
+
+/* Start screen segmented bar & player cards */
+html body.contrast .start-simple .segmented {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  background: #ffffff !important;
+  border: 2px solid #0f3d26 !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+html body.contrast .start-simple .segment {
+  border: 0 !important;
+  border-right: 1.5px solid #0f3d26 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #05140c !important;
+  box-shadow: none !important;
+}
+
+html body.contrast .start-simple .segment:last-child {
+  border-right: 0 !important;
+}
+
+html body.contrast .start-simple .segment.selected {
+  background: #004d2c !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+}
+
+html body.contrast .player-card-btn {
+  background: #ffffff !important;
+  border: 2px solid #0f3d26 !important;
+  color: #05140c !important;
+  box-shadow: none !important;
+}
+
+html body.contrast .player-card-btn.selected {
+  background: #dff2e6 !important;
+  border: 2.5px solid #004d2c !important;
+}
+
+/* Score screen entry modes, player cards, steppers, readout, mini-holes */
+html body.contrast .hole-head-right .par-select select {
+  background: #dff2e6 !important;
+  border: 2px solid #004d2c !important;
+  border-radius: 999px !important;
+  color: #003820 !important;
+}
+
+html body.contrast .entry-modes {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 0 !important;
+  background: #ffffff !important;
+  border: 2px solid #0f3d26 !important;
+  border-radius: 9px !important;
+  overflow: hidden !important;
+  margin: 0 0 8px !important;
+}
+
+html body.contrast .entry-modes .btn {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: #05140c !important;
+}
+
+html body.contrast .entry-modes .btn:first-child {
+  border-right: 1.5px solid #0f3d26 !important;
+}
+
+html body.contrast .entry-modes .btn[aria-pressed="true"] {
+  background: #dff2e6 !important;
+  color: #003820 !important;
+}
+
+html body.contrast .score-player {
+  background: #ffffff !important;
+  border: 2px solid #0f3d26 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  padding: 6px 8px !important;
+}
+
+html body.contrast .quick-score {
+  background: #ffffff !important;
+  border: 2px solid #0f3d26 !important;
+  color: #05140c !important;
+}
+
+html body.contrast .quick-score.chosen {
+  background: #004d2c !important;
+  border-color: #002e1a !important;
+  color: #ffffff !important;
+}
+
+html body.contrast button.step-circle {
+  border-radius: 999px !important;
+  border: 2px solid #05140c !important;
+  color: #ffffff !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+html body.contrast button.mini-step {
+  border-radius: 6px !important;
+  border: 1.5px solid #05140c !important;
+  color: #ffffff !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+html body.contrast button.step-circle.minus,
+html body.contrast button.mini-step.minus {
+  background: #b01c1c !important;
+}
+
+html body.contrast button.step-circle.plus,
+html body.contrast button.mini-step.plus {
+  background: #005c33 !important;
+}
+
+html body.contrast button.big-score-readout {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  border-radius: 14px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #ffffff !important;
+  border: 2px solid #0f3d26 !important;
+  box-shadow: none !important;
+}
+
+html body.contrast button.big-score-readout.ready {
+  background: #dff2e6 !important;
+  border: 2.5px solid #004d2c !important;
+}
+
+html body.contrast button.mini-hole {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html body.contrast button.mini-hole.current {
+  background: #004d2c !important;
+  color: #ffffff !important;
+}
+
+html body.contrast button.mini-hole.current span,
+html body.contrast button.mini-hole.current b {
+  color: #ffffff !important;
+}
+
+html body.contrast .scoring .round-move {
+  background: #ffffff !important;
+  border-top: 2px solid #0f3d26 !important;
+}
+
+html body.contrast .course-card {
+  border: 2px solid #0f3d26 !important;
+  border-radius: 10px !important;
+  padding: 6px 7px !important;
+}
+
+html body.contrast input,
+html body.contrast select,
+html body.contrast textarea {
+  border-color: #0f3d26 !important;
+  color: #05140c !important;
+}
+
 
 
 
