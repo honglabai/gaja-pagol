@@ -5397,9 +5397,968 @@ html body .start-simple .start-extra-row {
 }
 
 html body .start-simple .start-extra-row > .field {
-  padding-top: 12px !important;
+  padding-top: 10px !important;
   border-top: 1px solid #d9e4dc !important;
   margin-bottom: 0 !important;
+}
+
+/* ============================================================================
+   Unified 소/중/대 Typography Scale & Fixed 대-Baseline Box Geometry
+   - All buttons/boxes are sized for 대 (1.24x) with minimal internal padding
+   - Switching 소 / 중 / 대 scales ONLY text, preserving identical layout & grid
+   ============================================================================ */
+:root {
+  --ui-scale: 1;
+  --fs-micro: calc(11px * var(--ui-scale));
+  --fs-caption: calc(12.5px * var(--ui-scale));
+  --fs-body: calc(14px * var(--ui-scale));
+  --fs-btn: calc(15px * var(--ui-scale));
+  --fs-title-sm: calc(16.5px * var(--ui-scale));
+  --fs-title-md: calc(20px * var(--ui-scale));
+  --fs-title-lg: calc(23.5px * var(--ui-scale));
+  --fs-score-lg: calc(40px * var(--ui-scale));
+}
+
+html body {
+  font-size: var(--fs-body) !important;
+}
+
+/* Fixed Top Header + Nano Banana 3 Icon Buttons (앱 공유 / 큰 글씨) */
+html body header {
+  height: 58px !important;
+  min-height: 58px !important;
+  max-height: 58px !important;
+}
+
+html body header .header-inner {
+  height: 58px !important;
+  min-height: 58px !important;
+  max-height: 58px !important;
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+  gap: 6px !important;
+}
+
+html body header .brand .brand-icon {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+}
+
+html body header .brand .brand-name {
+  font-size: calc(18px * var(--ui-scale)) !important;
+  line-height: 1.1 !important;
+  white-space: nowrap !important;
+}
+
+html body header .header-right {
+  gap: 5px !important;
+}
+
+html body header .header-right > .btn.utility-image {
+  width: 58px !important;
+  min-width: 58px !important;
+  max-width: 58px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+  padding: 2px 2px !important;
+  gap: 2px !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+
+html body header .header-right > .btn.utility-image .utility-img {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  object-fit: contain !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+
+html body header .header-right > .btn.utility-image .utility-copy {
+  width: 100% !important;
+  overflow: hidden !important;
+}
+
+html body header .header-right > .btn.utility-image .utility-copy > span {
+  font-size: calc(10.5px * var(--ui-scale)) !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.5px !important;
+  white-space: nowrap !important;
+}
+
+html body:not(.contrast) header .header-right > .btn.header-font[data-font-tier="md"] {
+  background: #edf6f0 !important;
+  border-color: #88b89c !important;
+}
+
+html body:not(.contrast) header .header-right > .btn.header-font[data-font-tier="lg"] {
+  background: #e1f0e6 !important;
+  border-color: #26734d !important;
+}
+
+/* Fixed Bottom Nav */
+@media (max-width: 740px) {
+  html body .bottomnav {
+    height: calc(60px + env(safe-area-inset-bottom)) !important;
+    min-height: calc(60px + env(safe-area-inset-bottom)) !important;
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom)) !important;
+    gap: 2px !important;
+  }
+
+  html body .bottomnav a {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    height: 50px !important;
+    min-height: 50px !important;
+    max-height: 50px !important;
+    padding: 2px 1px !important;
+    gap: 2px !important;
+  }
+
+  html body .bottomnav a svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  html body .bottomnav a span {
+    font-size: calc(10.6px * var(--ui-scale)) !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.5px !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* Home Screen: Fixed 대-Baseline Geometry */
+html body .greeting {
+  height: 40px !important;
+  min-height: 40px !important;
+  max-height: 40px !important;
+  padding: 0 0 6px !important;
+  margin: 0 0 10px !important;
+  align-items: center !important;
+}
+
+html body .greeting h1 {
+  font-size: calc(17px * var(--ui-scale)) !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+}
+
+html body .greeting .date-chip {
+  font-size: calc(11px * var(--ui-scale)) !important;
+  white-space: nowrap !important;
+}
+
+html body .hero {
+  height: 184px !important;
+  min-height: 184px !important;
+  max-height: 184px !important;
+  padding: 8px 0 10px !important;
+  margin-bottom: 10px !important;
+  display: flex !important;
+  align-items: stretch !important;
+}
+
+html body .hero-copy {
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  height: 100% !important;
+}
+
+html body .hero .eyebrow {
+  font-size: var(--fs-caption) !important;
+  height: 26px !important;
+  line-height: 26px !important;
+  padding: 0 10px !important;
+  margin: 0 !important;
+  align-self: flex-start !important;
+  white-space: nowrap !important;
+}
+
+html body .hero h2 {
+  font-size: var(--fs-title-lg) !important;
+  line-height: 1.16 !important;
+  margin: 0 !important;
+  min-height: 68px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+}
+
+html body .hero .btn.primary {
+  height: 52px !important;
+  min-height: 52px !important;
+  max-height: 52px !important;
+  padding: 0 8px !important;
+  font-size: var(--fs-title-sm) !important;
+  white-space: nowrap !important;
+}
+
+html body .quick-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin: 0 0 12px !important;
+}
+
+html body .quick-card {
+  height: 74px !important;
+  min-height: 74px !important;
+  max-height: 74px !important;
+  padding: 4px 2px !important;
+  gap: 4px !important;
+}
+
+html body .quick-card h3 {
+  font-size: var(--fs-btn) !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+}
+
+html body main > section > .section-head {
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 0 6px !important;
+  margin: 0 0 6px !important;
+}
+
+html body .section-head h2 {
+  font-size: var(--fs-title-sm) !important;
+  white-space: nowrap !important;
+}
+
+html body .section-head a {
+  font-size: var(--fs-caption) !important;
+  white-space: nowrap !important;
+}
+
+html body .home-invite .btn {
+  height: 46px !important;
+  min-height: 46px !important;
+  max-height: 46px !important;
+  padding: 0 8px !important;
+  font-size: var(--fs-btn) !important;
+  white-space: nowrap !important;
+}
+
+html body .footer-note {
+  font-size: var(--fs-caption) !important;
+  line-height: 1.25 !important;
+}
+
+/* Start Round Screen: Fixed 대-Baseline Geometry */
+html body .start-simple .field {
+  margin-bottom: 10px !important;
+}
+
+html body .start-simple .field + .field {
+  padding-top: 10px !important;
+}
+
+html body .start-simple .field-label {
+  height: 26px !important;
+  line-height: 26px !important;
+  margin-bottom: 6px !important;
+  font-size: var(--fs-btn) !important;
+  white-space: nowrap !important;
+}
+
+html body .player-count-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+}
+
+html body .player-card-btn {
+  height: 60px !important;
+  min-height: 60px !important;
+  max-height: 60px !important;
+  padding: 3px 2px !important;
+  gap: 2px !important;
+}
+
+html body .player-card-btn .pc-icon {
+  width: 21px !important;
+  height: 21px !important;
+}
+
+html body .player-card-btn strong {
+  font-size: var(--fs-btn) !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+}
+
+html body .start-simple .start-course-search input {
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  padding: 0 8px 0 36px !important;
+  font-size: var(--fs-body) !important;
+}
+
+html body:not(.contrast) .start-simple .segmented,
+html body.contrast .start-simple .segmented {
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+}
+
+html body:not(.contrast) .start-simple .segment,
+html body.contrast .start-simple .segment {
+  height: 46px !important;
+  min-height: 46px !important;
+  max-height: 46px !important;
+  padding: 0 2px !important;
+  font-size: var(--fs-btn) !important;
+  white-space: nowrap !important;
+}
+
+html body .start-simple .start-options > summary {
+  height: 40px !important;
+  min-height: 40px !important;
+  max-height: 40px !important;
+  padding: 0 !important;
+}
+
+html body .start-simple .start-options > summary .summary-left {
+  font-size: var(--fs-btn) !important;
+  white-space: nowrap !important;
+}
+
+html body .start-simple .start-options > summary .opt-chip {
+  font-size: var(--fs-micro) !important;
+  padding: 1px 6px !important;
+}
+
+html body .start-simple .name-grid .name-field {
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
+  padding: 0 6px !important;
+}
+
+html body .start-simple .name-grid input {
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 2px !important;
+  font-size: var(--fs-body) !important;
+}
+
+html body .start-simple .start-extra-row > .field > label {
+  height: 24px !important;
+  line-height: 24px !important;
+  margin-bottom: 5px !important;
+  font-size: var(--fs-body) !important;
+  white-space: nowrap !important;
+}
+
+html body .start-simple .start-extra-row > .field > select {
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  padding: 0 8px !important;
+  font-size: var(--fs-body) !important;
+}
+
+html body .start-simple .start-now {
+  height: 52px !important;
+  min-height: 52px !important;
+  max-height: 52px !important;
+  padding: 0 8px !important;
+  font-size: var(--fs-title-sm) !important;
+  white-space: nowrap !important;
+}
+
+/* Live Score Entry Screen: Fixed 대-Baseline Geometry */
+html body .hole-head {
+  height: 74px !important;
+  min-height: 74px !important;
+  max-height: 74px !important;
+  padding: 2px 0 8px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  align-items: stretch !important;
+  gap: 4px !important;
+}
+
+html body .hole-head-meta {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+  height: 22px !important;
+}
+
+html body .hole-course {
+  font-size: var(--fs-caption) !important;
+  line-height: 1.2 !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+html body .hole-head-main {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  height: 36px !important;
+}
+
+html body .hole-title-row {
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 5px !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+}
+
+html body .hole-title-row h2 {
+  font-size: var(--fs-title-md) !important;
+  white-space: nowrap !important;
+  line-height: 1.1 !important;
+}
+
+html body .course-hole-chip {
+  font-size: var(--fs-micro) !important;
+  height: 22px !important;
+  padding: 0 6px !important;
+  flex-shrink: 0 !important;
+}
+
+html body:not(.contrast) .hole-head-right .par-select select,
+html body.contrast .hole-head-right .par-select select {
+  width: 86px !important;
+  min-width: 86px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  padding: 0 8px !important;
+  font-size: var(--fs-caption) !important;
+}
+
+html body .hole-head-right .score-table-btn {
+  width: 112px !important;
+  min-width: 112px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  padding: 0 5px !important;
+  font-size: var(--fs-caption) !important;
+  white-space: nowrap !important;
+}
+
+html body .hole-progress-bar {
+  height: 24px !important;
+  padding: 2px 0 !important;
+}
+
+html body .hole-progress-bar span {
+  font-size: var(--fs-caption) !important;
+}
+
+html body .hole-tools {
+  height: 38px !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
+  padding: 0 !important;
+}
+
+html body .hole-tools .save-indicator,
+html body .hole-tools .pill {
+  font-size: var(--fs-caption) !important;
+  white-space: nowrap !important;
+}
+
+html body .hole-tools .btn.small {
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  padding: 0 8px !important;
+  font-size: var(--fs-caption) !important;
+  white-space: nowrap !important;
+}
+
+html body:not(.contrast) .entry-modes,
+html body.contrast .entry-modes {
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
+}
+
+html body:not(.contrast) .entry-modes .btn,
+html body.contrast .entry-modes .btn {
+  height: 40px !important;
+  min-height: 40px !important;
+  max-height: 40px !important;
+  padding: 0 4px !important;
+  font-size: var(--fs-body) !important;
+  white-space: nowrap !important;
+}
+
+html body .score-player {
+  padding: 6px 8px !important;
+}
+
+html body .score-player .player-heading {
+  height: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  margin-bottom: 5px !important;
+}
+
+html body .score-player .player-name b {
+  font-size: var(--fs-btn) !important;
+}
+
+html body .score-player .me-label {
+  font-size: var(--fs-micro) !important;
+  padding: 1px 6px !important;
+}
+
+html body .score-player .current-score strong {
+  font-size: var(--fs-title-sm) !important;
+}
+
+html body .score-player .current-score .unentered {
+  font-size: var(--fs-body) !important;
+  padding: 2px 6px !important;
+}
+
+html body .quick-score,
+html body .single-pad .quick-score,
+html body .easy-score .quick-score {
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
+  padding: 0 1px !important;
+  white-space: nowrap !important;
+}
+
+html body .quick-score b {
+  font-size: var(--fs-btn) !important;
+}
+
+html body .quick-score > span:not(.score-tick) {
+  font-size: var(--fs-caption) !important;
+}
+
+html body .score-player .player-bottom {
+  height: 22px !important;
+  margin-top: 5px !important;
+  font-size: var(--fs-caption) !important;
+}
+
+html body .player-picks .btn {
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  padding: 2px 4px !important;
+  font-size: var(--fs-caption) !important;
+}
+
+html body .big-score-card {
+  padding: 10px 8px !important;
+  gap: 8px !important;
+}
+
+html body .big-card-head {
+  height: 34px !important;
+}
+
+html body .big-card-head b {
+  font-size: var(--fs-title-sm) !important;
+}
+
+html body .big-card-head .me-pill {
+  font-size: var(--fs-micro) !important;
+}
+
+html body:not(.contrast) button.big-score-readout,
+html body.contrast button.big-score-readout {
+  height: 86px !important;
+  min-height: 86px !important;
+  max-height: 86px !important;
+  padding: 2px 6px !important;
+}
+
+html body .big-score-readout strong {
+  font-size: var(--fs-score-lg) !important;
+  line-height: 1 !important;
+}
+
+html body .big-score-readout span {
+  font-size: var(--fs-caption) !important;
+  margin-top: 3px !important;
+}
+
+html body .mini-hole {
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  padding: 2px 0 !important;
+}
+
+html body .mini-hole span {
+  font-size: calc(9.5px * var(--ui-scale)) !important;
+}
+
+html body .mini-hole b {
+  font-size: var(--fs-caption) !important;
+}
+
+html body .round-move .score-actions {
+  display: grid !important;
+  grid-template-columns: 108px minmax(0, 1fr) !important;
+  gap: 8px !important;
+}
+
+html body .round-move .score-actions .btn {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 46px !important;
+  min-height: 46px !important;
+  max-height: 46px !important;
+  padding: 0 4px !important;
+  font-size: var(--fs-btn) !important;
+  white-space: nowrap !important;
+}
+
+html body .round-move .round-save-row {
+  height: 26px !important;
+}
+
+html body .round-move .round-save-row .btn.ghost,
+html body .round-move .round-save-row .save-indicator {
+  font-size: var(--fs-caption) !important;
+  white-space: nowrap !important;
+}
+
+/* Full Scorecard Table Screen: Fixed 대-Baseline Geometry */
+html body .table-head-row {
+  height: 42px !important;
+}
+
+html body .table-head-row h1 {
+  font-size: var(--fs-title-md) !important;
+  white-space: nowrap !important;
+}
+
+html body .table-head-row .btn {
+  height: 38px !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
+  padding: 0 10px !important;
+  font-size: var(--fs-body) !important;
+  white-space: nowrap !important;
+}
+
+html body .table-meta {
+  font-size: var(--fs-caption) !important;
+}
+
+html body table.scorecard-table th {
+  height: 36px !important;
+  padding: 2px 1px !important;
+  font-size: var(--fs-caption) !important;
+}
+
+html body table.scorecard-table td {
+  height: 38px !important;
+  padding: 2px 1px !important;
+  font-size: var(--fs-body) !important;
+}
+
+html body table.scorecard-table td button {
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  padding: 0 !important;
+  font-size: var(--fs-btn) !important;
+}
+
+/* My Records Screen: Fixed 대-Baseline Geometry */
+html body .page-top.records-top {
+  height: 44px !important;
+  padding-bottom: 6px !important;
+}
+
+html body .page-top.records-top h1 {
+  font-size: var(--fs-title-md) !important;
+  white-space: nowrap !important;
+}
+
+html body .page-top.records-top .btn.primary.small {
+  height: 38px !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
+  padding: 0 10px !important;
+  font-size: var(--fs-body) !important;
+  white-space: nowrap !important;
+}
+
+html body .record-totals {
+  padding: 8px 0 !important;
+}
+
+html body .record-totals .stat {
+  height: 64px !important;
+  min-height: 64px !important;
+  max-height: 64px !important;
+  padding: 2px 2px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+}
+
+html body .record-totals .stat span {
+  font-size: var(--fs-caption) !important;
+  margin-bottom: 2px !important;
+  white-space: nowrap !important;
+}
+
+html body .record-totals .stat strong {
+  font-size: var(--fs-title-md) !important;
+  white-space: nowrap !important;
+}
+
+html body .record-expand-bar .record-expand-btn {
+  font-size: var(--fs-body) !important;
+  height: 28px !important;
+}
+
+html body .record-expand-bar .record-scope {
+  font-size: var(--fs-caption) !important;
+}
+
+html body .records-search .searchbox input {
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  font-size: var(--fs-body) !important;
+}
+
+html body .round-card .round-date,
+html body .round-card .round-players,
+html body .round-card .round-address {
+  font-size: var(--fs-caption) !important;
+}
+
+html body .round-card h3 {
+  font-size: var(--fs-title-sm) !important;
+}
+
+html body .round-card .round-score-num {
+  font-size: var(--fs-title-md) !important;
+}
+
+html body .round-card .round-rel {
+  font-size: var(--fs-micro) !important;
+}
+
+html body .round-card .round-actions .btn {
+  min-width: 92px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  padding: 0 6px !important;
+  font-size: var(--fs-body) !important;
+  white-space: nowrap !important;
+}
+
+/* Courses Screen: Fixed 대-Baseline Geometry */
+html body .page-top.courses-top {
+  height: 44px !important;
+  padding-bottom: 6px !important;
+}
+
+html body .page-top.courses-top h1 {
+  font-size: var(--fs-title-md) !important;
+  white-space: nowrap !important;
+}
+
+html body .page-top.courses-top .btn {
+  height: 38px !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
+  padding: 0 10px !important;
+  font-size: var(--fs-body) !important;
+  white-space: nowrap !important;
+}
+
+html body .course-search .searchbox input {
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  font-size: var(--fs-body) !important;
+}
+
+html body:not(.contrast) .course-filters label,
+html body.contrast .course-filters label {
+  height: 40px !important;
+  min-height: 40px !important;
+  max-height: 40px !important;
+  padding: 0 6px !important;
+  font-size: var(--fs-body) !important;
+}
+
+html body:not(.contrast) .course-filters label span,
+html body.contrast .course-filters label span,
+html body:not(.contrast) .course-filters select,
+html body.contrast .course-filters select {
+  font-size: var(--fs-body) !important;
+}
+
+html body .course-tools {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 5px !important;
+}
+
+html body .course-tools .btn {
+  height: 40px !important;
+  min-height: 40px !important;
+  max-height: 40px !important;
+  padding: 0 3px !important;
+  font-size: var(--fs-body) !important;
+  white-space: nowrap !important;
+}
+
+html body .course-results {
+  height: 36px !important;
+  font-size: var(--fs-body) !important;
+}
+
+html body .course-card .pill {
+  font-size: var(--fs-micro) !important;
+  padding: 2px 6px !important;
+}
+
+html body .course-card .favorite {
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  padding: 0 4px !important;
+  font-size: var(--fs-caption) !important;
+}
+
+html body .course-card h2 {
+  font-size: var(--fs-title-sm) !important;
+}
+
+html body .course-card .course-address {
+  font-size: var(--fs-caption) !important;
+}
+
+html body .course-card-actions .btn {
+  height: 38px !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
+  padding: 0 2px !important;
+  font-size: var(--fs-body) !important;
+  white-space: nowrap !important;
+}
+
+/* Settings Screen: Fixed 대-Baseline Geometry */
+html body .page-top.settings-top {
+  height: 44px !important;
+  padding-bottom: 6px !important;
+}
+
+html body .page-top.settings-top h1 {
+  font-size: var(--fs-title-md) !important;
+  white-space: nowrap !important;
+}
+
+html body .settings-section h2 {
+  font-size: var(--fs-title-sm) !important;
+}
+
+html body .settings-section .setting-row {
+  min-height: 54px !important;
+  padding: 6px 0 !important;
+}
+
+html body .settings-section .setting-row h3 {
+  font-size: var(--fs-btn) !important;
+}
+
+html body .settings-section .setting-row p {
+  font-size: var(--fs-caption) !important;
+}
+
+html body .settings-section .font-arrow {
+  width: 36px !important;
+  min-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+}
+
+html body .settings-section .font-example {
+  width: 96px !important;
+  min-width: 96px !important;
+  height: 36px !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+html body .settings-summary {
+  font-size: var(--fs-caption) !important;
+}
+
+html body .backup-row .btn {
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+  padding: 0 4px !important;
+  font-size: var(--fs-btn) !important;
+  white-space: nowrap !important;
+}
+
+html body:not(.contrast) .settings-row-btn,
+html body.contrast .settings-row-btn {
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+  padding: 0 10px !important;
+  font-size: var(--fs-btn) !important;
+  white-space: nowrap !important;
+}
+
+/* Modals: Fixed 대-Baseline Geometry */
+html body .modal h2 {
+  font-size: var(--fs-title-md) !important;
+}
+
+html body .modal p,
+html body .modal label,
+html body .modal input {
+  font-size: var(--fs-body) !important;
+}
+
+html body .modal input {
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  padding: 0 8px !important;
+}
+
+html body .modal .btn:not(.iconbtn) {
+  height: 46px !important;
+  min-height: 46px !important;
+  max-height: 46px !important;
+  padding: 0 8px !important;
+  font-size: var(--fs-btn) !important;
+  white-space: nowrap !important;
 }
 
 
