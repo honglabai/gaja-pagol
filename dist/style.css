@@ -6361,6 +6361,32 @@ html body .modal .btn:not(.iconbtn) {
   white-space: nowrap !important;
 }
 
+/* Scale red '-' and green '+' stroke stepper buttons to 80% */
+html body:not(.contrast) button.step-circle,
+html body.contrast button.step-circle {
+  width: 53px !important;
+  height: 53px !important;
+  min-width: 53px !important;
+  min-height: 53px !important;
+  max-width: 53px !important;
+  max-height: 53px !important;
+  font-size: 27px !important;
+  line-height: 1 !important;
+}
+
+html body:not(.contrast) button.mini-step,
+html body.contrast button.mini-step {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  max-width: 24px !important;
+  max-height: 24px !important;
+  border-radius: 6px !important;
+  font-size: 15px !important;
+  line-height: 1 !important;
+}
+
 
 
 
