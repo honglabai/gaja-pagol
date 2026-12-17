@@ -5281,6 +5281,113 @@ html body .table-meta {
   margin: 0 !important;
 }
 
+/* Single-row 1인~4인 player selector + direct 전체 점수표 button + 100% percentage-width scorecard table */
+html body .player-count-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+}
+
+html body .player-card-btn {
+  height: 60px !important;
+  min-height: 60px !important;
+  padding: 6px 2px !important;
+  gap: 3px !important;
+  border-radius: 10px !important;
+}
+
+html body .player-card-btn .pc-icon {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+html body .player-card-btn strong {
+  font-size: clamp(15px, 4.1vw, 17.5px) !important;
+  white-space: nowrap !important;
+}
+
+html body .start-simple .start-options-field {
+  margin-bottom: 14px !important;
+}
+
+html body .start-simple .start-options-field .start-options {
+  border-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+html body .start-simple .start-now {
+  margin: 0 !important;
+}
+
+html body .hole-head-right .score-table-btn {
+  min-height: 32px !important;
+  padding: 4px 8px !important;
+  gap: 4px !important;
+  font-size: clamp(13px, 3.5vw, 14.5px) !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  border-radius: 8px !important;
+}
+
+html body .hole-head-right .score-table-btn svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+
+/* Full Scorecard Table: fixed percentage columns so ALL 1-4 players fit on 1 screen with zero horizontal scroll */
+html body .table-card {
+  padding: 6px 0 0 !important;
+}
+
+html body .table-scroll {
+  overflow-x: hidden !important;
+  width: 100% !important;
+}
+
+html body table.scorecard-table {
+  width: 100% !important;
+  min-width: 0 !important;
+  table-layout: fixed !important;
+  border-collapse: collapse !important;
+}
+
+html body table.scorecard-table th,
+html body table.scorecard-table td {
+  padding: 5px 2px !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  min-width: 0 !important;
+}
+
+html body table.scorecard-table th {
+  font-size: clamp(12.5px, 3.4vw, 15px) !important;
+  font-weight: 800 !important;
+  padding: 8px 2px !important;
+}
+
+html body table.scorecard-table td {
+  font-size: clamp(14px, 3.9vw, 16px) !important;
+  font-weight: 700 !important;
+}
+
+html body table.scorecard-table td button {
+  width: 100% !important;
+  max-width: 44px !important;
+  min-width: 0 !important;
+  min-height: 36px !important;
+  padding: 2px 0 !important;
+  margin: 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: clamp(15px, 4.2vw, 18px) !important;
+  font-weight: 800 !important;
+  border-radius: 8px !important;
+}
+
+
 
 
 
